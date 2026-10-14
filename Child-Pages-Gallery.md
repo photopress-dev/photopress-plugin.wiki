@@ -1,6 +1,6 @@
 # Child Pages Gallery
 
-Child Pages Gallery is a variation of the core Gallery block that shows the published pages under the page it is on. Each page appears as its featured image, or the first image of its gallery, linked to the page, with the page title as the caption. It supersedes the legacy **Child Pages** block (`photopress/childpages`).
+Child Pages Gallery is a variation of the core Gallery block that shows the published pages under the page it is on. Each page appears as its featured image, or the first image of its gallery, linked to the page, with the page title as the caption. It replaced the legacy **Child Pages** block (`photopress/childpages`), removed in PhotoPress 1.10.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ The editor shows no images. It shows a placeholder with a sentence such as "3 of
 | Control | What it does | Default |
 |---|---|---|
 | **Show heading** | Shows a heading above the pages when there are some | Off |
-| **Heading** | The heading's text. Shown while **Show heading** is on | Images |
+| **Heading** | The heading's text. Shown while **Show heading** is on | Pages |
 | **Image size** | **Medium**, **Large** or **Full size** | Large |
 
 The inserter adds the gallery with the first layout turned on in the Gallery tab and wide alignment. **Hide captions** in the **PhotoPress** panel hides the page titles.
@@ -46,7 +46,7 @@ The inserter adds the gallery with the first layout turned on in the Gallery tab
 ### Which image
 
 1. The page's featured image.
-2. Without one, the first image of the first gallery in the page's content ([gallery::firstImage](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L353)). Galleries nested in other blocks count. For a gallery that keeps its images, this is its first image block, or the first ID of a gallery saved before WordPress 5.9 or of the legacy PhotoPress Gallery block. For a dynamic gallery, it is the first image WordPress shows.
+2. Without one, the first image of the first gallery in the page's content ([gallery::firstImage](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L359)). Galleries nested in other blocks count. For a gallery that keeps its images, this is its first image block, or the first ID of a gallery saved before WordPress 5.9 or of the legacy PhotoPress Gallery block. For a dynamic gallery, it is the first image WordPress shows.
 3. A page with neither is left out.
 
 Each image links to its page. The caption is the page title, also linked to the page. The gallery renders as a core Gallery block, so PhotoPress layouts and the slideshow apply. With no pages to show, the gallery renders nothing.
@@ -61,13 +61,21 @@ The gallery is built when the page is viewed, so the parent page's stored conten
 - A child page's featured image added, changed or removed.
 - For a child page without a featured image: its content changed, or the images its gallery shows changed.
 
-The parent is announced only when it shows its child pages: a Child Pages Gallery or a legacy Child Pages block in its content, or either block in any template or template part edited in the Site Editor ([showsChildPages](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L131)).
+The parent is announced only when it shows its child pages: a Child Pages Gallery or a legacy Child Pages block in its content, or either block in any template or template part edited in the Site Editor ([showsChildPages](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L131)).
 
 ## Legacy Child Pages block
 
-The **Child Pages** block (`photopress/childpages`) is no longer offered in the inserter. Pages that use it still render it ([childpages_render](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/childpages/childpages.php#L69)).
+PhotoPress 1.10 removes the **Child Pages** block (`photopress/childpages`). On the first request after the update, a one-off background job converts each one saved in a post, page, template, template part or synced pattern into a Child Pages Gallery ([GalleryUpgrade](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GalleryUpgrade.php#L57), [convert](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/LegacyChildPages.php#L45)). The conversion is an edit of the post, saved as a revision. It keeps the legacy block's settings:
 
-To replace it, select the block and use the block toolbar's transform menu to turn it into a Gallery. The result is a Child Pages Gallery with the legacy block's alignment, columns, crop setting and image size ([transform](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/blocks/child_pages/index.js#L47)). It has no PhotoPress layout set; choose one in the **PhotoPress** panel.
+| Legacy setting | Child Pages Gallery | Legacy default |
+|---|---|---|
+| **Columns** | `columns` (core columns layout) | 2 |
+| Image size | `sizeSlug` | medium |
+| **Crop images** | `imageCrop` | On |
+| **Padding** | Block spacing (`style.spacing.blockGap`) | 10 px |
+| Alignment, additional CSS class | Kept | — |
+
+A legacy block the job did not reach, such as one in a theme's template file or in content imported later, is rendered as the Child Pages Gallery it would become ([render](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/LegacyChildPages.php#L27)). The editor shows it as a block it does not support.
 
 | | Legacy Child Pages | Child Pages Gallery |
 |---|---|---|
@@ -81,24 +89,29 @@ To replace it, select the block and use the block toolbar's transform menu to tu
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`pre_render_block`](https://developer.wordpress.org/reference/hooks/pre_render_block/) | filter | [ImageTemplates.php#L41](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ImageTemplates.php#L41) | Renders a `core/gallery` with `photopressSource` `children` ([childPageItems](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ImageTemplates.php#L229)) |
-| [`wp_after_insert_post`](https://developer.wordpress.org/reference/hooks/wp_after_insert_post/) | action | [ChildPagesGallery.php#L32](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L32) | Compares a saved page with its previous state and announces its parent ([pageSaved](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L42)) |
-| [`deleted_post`](https://developer.wordpress.org/reference/hooks/deleted_post/) | action | [ChildPagesGallery.php#L33](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L33) | A published page deleted: announces its parent |
-| `photopress_post_changed` | action | [ChildPagesGallery.php#L34](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L34) | With `gallery` in the context: a child page's gallery changed; announces its parent when the child has no featured image |
-| [`added_post_meta`](https://developer.wordpress.org/reference/hooks/added_meta_type_meta/), [`updated_post_meta`](https://developer.wordpress.org/reference/hooks/updated_meta_type_meta/), [`deleted_post_meta`](https://developer.wordpress.org/reference/hooks/deleted_meta_type_meta/) | action | [ChildPagesGallery.php#L36](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L36) | `_thumbnail_id` changed: announces the parent |
-| [`rest_page_query`](https://developer.wordpress.org/reference/hooks/rest_this-post_type_query/) | filter | [childpages.php#L52](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/childpages/childpages.php#L52) | Legacy block: maps a `post_parent` request parameter to the pages query |
+| [`pre_render_block`](https://developer.wordpress.org/reference/hooks/pre_render_block/) | filter | [ImageTemplates.php#L41](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L41) | Renders a `core/gallery` with `photopressSource` `children` ([childPageItems](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L243)) |
+| [`wp_after_insert_post`](https://developer.wordpress.org/reference/hooks/wp_after_insert_post/) | action | [ChildPagesGallery.php#L32](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L32) | Compares a saved page with its previous state and announces its parent ([pageSaved](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L42)) |
+| [`deleted_post`](https://developer.wordpress.org/reference/hooks/deleted_post/) | action | [ChildPagesGallery.php#L33](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L33) | A published page deleted: announces its parent |
+| `photopress_post_changed` | action | [ChildPagesGallery.php#L34](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L34) | With `gallery` in the context: a child page's gallery changed; announces its parent when the child has no featured image |
+| [`added_post_meta`](https://developer.wordpress.org/reference/hooks/added_meta_type_meta/), [`updated_post_meta`](https://developer.wordpress.org/reference/hooks/updated_meta_type_meta/), [`deleted_post_meta`](https://developer.wordpress.org/reference/hooks/deleted_meta_type_meta/) | action | [ChildPagesGallery.php#L36](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L36) | `_thumbnail_id` changed: announces the parent |
+| [`pre_render_block`](https://developer.wordpress.org/reference/hooks/pre_render_block/) | filter | [LegacyChildPages.php#L23](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/LegacyChildPages.php#L23) | Renders a legacy `photopress/childpages` block as its Child Pages Gallery |
+| [`wp_loaded`](https://developer.wordpress.org/reference/hooks/wp_loaded/) | action | [GalleryUpgrade.php#L39](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GalleryUpgrade.php#L39) | Starts the `gallery.upgrade` job once per site ([maybeStart](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GalleryUpgrade.php#L43)) |
 
-The legacy block is registered with [`register_block_type()`](https://developer.wordpress.org/reference/functions/register_block_type/) at [childpages.php#L18](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/childpages/childpages.php#L18). The variation is registered in [gallery-layouts.js#L193](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/gallery-layouts.js#L193); its editor UI is [ChildPagesGalleryEdit](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/gallery-layouts.js#L505).
+The job saves converted posts with [`serialize_blocks()`](https://developer.wordpress.org/reference/functions/serialize_blocks/) and [`wp_update_post()`](https://developer.wordpress.org/reference/functions/wp_update_post/), between [`kses_remove_filters()`](https://developer.wordpress.org/reference/functions/kses_remove_filters/) and [`kses_init()`](https://developer.wordpress.org/reference/functions/kses_init/). The variation is registered in [gallery-layouts.js#L193](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/gallery-layouts.js#L204); its editor UI is [ChildPagesGalleryEdit](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/gallery-layouts.js#L516).
 
 ### Rendering
 
-[childPageItems](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ImageTemplates.php#L229) takes the parent from [`get_the_ID()`](https://developer.wordpress.org/reference/functions/get_the_id/), or [`get_queried_object_id()`](https://developer.wordpress.org/reference/functions/get_queried_object_id/) outside the loop. It returns nothing unless the parent's post type passes [`is_post_type_hierarchical()`](https://developer.wordpress.org/reference/functions/is_post_type_hierarchical/). It queries [`get_posts()`](https://developer.wordpress.org/reference/functions/get_posts/) with `post_parent`, `post_status => publish`, `orderby => menu_order ASC, title ASC` and `numberposts => 100`, and takes each image from [`get_post_thumbnail_id()`](https://developer.wordpress.org/reference/functions/get_post_thumbnail_id/) or `gallery::firstImage()`. Each image block has `linkDestination` `custom`.
+[childPageItems](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L243) takes the parent from [`get_the_ID()`](https://developer.wordpress.org/reference/functions/get_the_id/), or [`get_queried_object_id()`](https://developer.wordpress.org/reference/functions/get_queried_object_id/) outside the loop. It returns nothing unless the parent's post type passes [`is_post_type_hierarchical()`](https://developer.wordpress.org/reference/functions/is_post_type_hierarchical/). It queries [`get_posts()`](https://developer.wordpress.org/reference/functions/get_posts/) with `post_parent`, `post_status => publish`, `orderby => menu_order ASC, title ASC` and `numberposts => 100`, and takes each image from [`get_post_thumbnail_id()`](https://developer.wordpress.org/reference/functions/get_post_thumbnail_id/) or `gallery::firstImage()`. Each image block has `linkDestination` `custom`.
 
 For a dynamic gallery, `gallery::firstImage()` calls core's `block_core_gallery_resolve_dynamic_source()` when it exists.
 
 ### Data stored
 
-None. The block's settings are stored in the post's block markup. The edited-template check runs one query per request, over up to 100 published `wp_template` and `wp_template_part` posts.
+The block's settings are stored in the post's block markup. The edited-template check runs one query per request, over up to 100 published `wp_template` and `wp_template_part` posts.
+
+| Data | Where | Lifetime |
+|---|---|---|
+| `photopress_gallery_upgrade` | Option: the version of the upgrade job that was started | Deleted on uninstall |
 
 ## Third-party integrations
 
@@ -108,14 +121,13 @@ None. The block's settings are stored in the post's block markup. The edited-tem
 
 | Hook | Type | Arguments | When | Code |
 |---|---|---|---|---|
-| `photopress_post_changed` | action | `int $id`, `array $context` (empty here) | A page that shows its child pages has a child page that changed | [ChildPagesGallery.php#L122](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/ChildPagesGallery.php#L122); documented at [GalleryAdd.php#L768](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/GalleryAdd.php#L768) |
+| `photopress_post_changed` | action | `int $id`, `array $context` (empty here) | A page that shows its child pages has a child page that changed | [ChildPagesGallery.php#L122](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ChildPagesGallery.php#L122); documented at [GalleryAdd.php#L768](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GalleryAdd.php#L755) |
 
 ## Limits, quirks and known issues
 
-- The **Heading** default is "Images", the same as the Taxonomy Gallery's.
 - The editor's count of pages shown is an estimate. It counts a child with a featured image, or with a gallery in its rendered content. The front end decides.
 - One template or template part edited in the Site Editor that holds either block makes every page count as showing its child pages, for purges.
-- Legacy block: the editor preview lists pages by its **Max Number of Child Pages** and order settings. The front end ignores both and lists all published children in page order.
+- A converted legacy block shows only child pages that have an image; the legacy block also listed those without one, by title.
 - A Child Pages Gallery placed in a post of a non-hierarchical type renders nothing.
 
 ## Related

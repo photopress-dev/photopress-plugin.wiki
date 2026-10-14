@@ -22,15 +22,15 @@ Open **PhotoPress › Settings** and choose the **Slideshow** tab. Switches and 
 | **Slideshows** | Opens the full-screen slideshow when an image in a gallery with **Slideshow** on is clicked. Off, no gallery opens it. | On |
 | **Thumbnails** | A row of thumbnails along the bottom of the slideshow. | On |
 | **Thumbnail Height** | Height of the thumbnails, 75–200 px in steps of 10. Shown while **Thumbnails** is on. | 120 |
-| **Caption info** | Shows the image's caption in the caption info box, below or beside the image. See [Limits](#limits-quirks-and-known-issues). | On |
-| **Caption Info Box Position** | **Bottom of image** or **Right of image**. | Bottom of image |
-| **Caption Padding (px)** | Space around the caption area, 0–100 px. | 0 |
-| **Title** | The image's title in the caption info. | Off |
-| **Description** | The image's description in the caption info. | Off |
-| **Link to the image's page** | A link to the image's attachment page in the caption info. | Off |
+| **Caption** | The image's caption, in the caption info box. | On |
+| **Title** | The image's title. | Off |
+| **Description** | The image's description. | Off |
+| **Link to the image's page** | A link to the image's attachment page. | Off |
 | **Attachment Link Text** | The text of that link. Cannot be empty. Shown while **Link to the image's page** is on. | Read More... |
+| **Caption Info Box Position** | **Bottom of image** or **Right of image**. Shown while any of the four switches above is on. | Bottom of image |
+| **Caption Padding (px)** | Space around the caption area, 0–100 px. Shown while any of the four switches above is on. | 0 |
 
-The last six controls show while **Caption info** is on.
+**Caption**, **Title**, **Description** and **Link to the image's page** are independent, under the **Caption info** heading. The box is shown when an image has at least one of the items turned on.
 
 ## Using it
 
@@ -52,6 +52,7 @@ For a legacy PhotoPress Gallery block, turn on **Slideshow** in its own sidebar.
 ### Opening and closing
 
 - A click anywhere on a gallery item, including its caption, opens the slideshow at that image.
+- A click with Ctrl, ⌘, Shift or Alt held on an image that links somewhere (**Link to** set to the media file or attachment page) is left to the browser, which opens the link in a new tab or window. On an image with no link, it opens the slideshow.
 - The slideshow covers the window. The page behind it does not scroll.
 - **Close**, in the top right corner, closes it. So does the Escape key.
 - Reopening the same gallery jumps straight to the clicked image. Clicking an image in another gallery builds that gallery's slideshow.
@@ -114,26 +115,26 @@ The caption is the image's Media Library caption. When that is empty, it is the 
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`render_block`](https://developer.wordpress.org/reference/hooks/render_block/) | filter | [slideshow.php#L38](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/slideshow/slideshow.php#L38) | For `core/gallery` with `photopressSlideshow`, or `photopress/gallery` with `linkToSlideshow`: adds the `photopress-has-slideshow` class, adds the images' `data-*` attributes, and queues the script, styles and container once per page. Added only while **Slideshows** is on ([L27](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/slideshow/slideshow.php#L27)). |
-| [`wp_footer`](https://developer.wordpress.org/reference/hooks/wp_footer/) | action | [slideshow.php#L85](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/slideshow/slideshow.php#L85) | Prints the container `#lightbox-gallery`, with the settings and control labels as `data-*` attributes and the caption padding as `--pp-slideshow-caption-padding`. |
-| [`render_block_core/gallery`](https://developer.wordpress.org/reference/hooks/render_block_this-name/) | filter | [gallery.php#L225](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L225) | Marks each image item `photopress-gallery-item`, with `data-position` and `data-id`. The script opens the slideshow from these. |
-| [`render_block_data`](https://developer.wordpress.org/reference/hooks/render_block_data/) | filter | [gallery.php#L79](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L79) | Loads a slideshow gallery's images and metadata in one query. |
-| [`wp_loaded`](https://developer.wordpress.org/reference/hooks/wp_loaded/) | action | [PageCache.php#L334](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/search/PageCache.php#L334) | Empties the page cache once after a PhotoPress update. See [Third-party integrations](#third-party-integrations). |
+| [`render_block`](https://developer.wordpress.org/reference/hooks/render_block/) | filter | [slideshow.php#L38](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/slideshow/slideshow.php#L38) | For `core/gallery` with `photopressSlideshow`, or `photopress/gallery` with `linkToSlideshow`: adds the `photopress-has-slideshow` class, adds the images' `data-*` attributes, and queues the script, styles and container once per page. Added only while **Slideshows** is on ([L27](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/slideshow/slideshow.php#L27)). |
+| [`wp_footer`](https://developer.wordpress.org/reference/hooks/wp_footer/) | action | [slideshow.php#L85](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/slideshow/slideshow.php#L85) | Prints the container `#lightbox-gallery`, with the settings and control labels as `data-*` attributes and the caption padding as `--pp-slideshow-caption-padding`. |
+| [`render_block_core/gallery`](https://developer.wordpress.org/reference/hooks/render_block_this-name/) | filter | [gallery.php#L225](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L231) | Marks each image item `photopress-gallery-item`, with `data-position` and `data-id`. The script opens the slideshow from these. |
+| [`render_block_data`](https://developer.wordpress.org/reference/hooks/render_block_data/) | filter | [gallery.php#L79](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L84) | Loads a slideshow gallery's images and metadata in one query. |
+| [`wp_loaded`](https://developer.wordpress.org/reference/hooks/wp_loaded/) | action | [PageCache.php#L334](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/PageCache.php#L334) | Empties the page cache once after a PhotoPress update. See [Third-party integrations](#third-party-integrations). |
 
 ### The script
 
-One script, `dist/gallery-slideshow.build.js` (handle `photopress-gallery-slideshow`), runs the full-screen slideshow and the [[Gallery Slideshow Block]]. It is registered with [`wp_register_script()`](https://developer.wordpress.org/reference/functions/wp_register_script/) in the footer with `defer` and no dependencies ([gallery.php#L42](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L42)), and enqueued only on pages with a slideshow gallery ([slideshow.php#L139](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/slideshow/slideshow.php#L139)).
+One script, `dist/gallery-slideshow.build.js` (handle `photopress-gallery-slideshow`), runs the full-screen slideshow and the [[Gallery Slideshow Block]]. It is registered with [`wp_register_script()`](https://developer.wordpress.org/reference/functions/wp_register_script/) in the footer with `defer` and no dependencies ([gallery.php#L42](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L42)), and enqueued only on pages with a slideshow gallery ([slideshow.php#L139](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/slideshow/slideshow.php#L139)).
 
 | Source | Does |
 |---|---|
-| [src/frontend/lightbox.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/lightbox.js#L104) | Opens and closes the dialog, builds the slides from the clicked gallery's images, makes the page inert. |
-| [src/shared/slideshow.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/shared/slideshow.js#L53) | The slideshow itself: slides, loading, `sizes`, thumbnails, arrow keys. Shared with the Gallery Slideshow block. |
-| [src/shared/press-navigation.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/shared/press-navigation.js#L28) | Press, swipe and tap navigation, and the chevron. |
-| [src/shared/styles/slideshow.scss](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/shared/styles/slideshow.scss) | Styles of the full-screen slideshow only. The rest are the Gallery Slideshow block's ([style.scss](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/blocks/gallery-slideshow/style.scss)). Both are in `photopress-frontend` (`dist/blocks.style.build.css`). |
+| [src/frontend/lightbox.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/lightbox.js#L104) | Opens and closes the dialog, builds the slides from the clicked gallery's images, makes the page inert. |
+| [src/shared/slideshow.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/slideshow.js#L53) | The slideshow itself: slides, loading, `sizes`, thumbnails, arrow keys. Shared with the Gallery Slideshow block. |
+| [src/shared/press-navigation.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/press-navigation.js#L28) | Press, swipe and tap navigation, and the chevron. |
+| [src/shared/styles/slideshow.scss](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/styles/slideshow.scss) | Styles of the full-screen slideshow only. The rest are the Gallery Slideshow block's ([style.scss](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/blocks/gallery-slideshow/style.scss)). Both are in `photopress-frontend` (`dist/blocks.style.build.css`). |
 
 ### Image attributes
 
-[`metadata::addAttributesToImagesInContent()`](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/metadata/metadata.php#L530) adds these attributes to each `<img>` of a slideshow gallery. Only the slideshow reads them.
+[`metadata::addAttributesToImagesInContent()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L520) adds these attributes to each `<img>` of a slideshow gallery. Only the slideshow reads them.
 
 | Attribute | Value | Kind |
 |---|---|---|
@@ -144,13 +145,13 @@ One script, `dist/gallery-slideshow.build.js` (handle `photopress-gallery-slides
 | `data-image-title` | The title, through `wptexturize()` | html |
 | `data-image-description` | The description, through `wptexturize()` and [`wpautop()`](https://developer.wordpress.org/reference/functions/wpautop/) | html |
 
-([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/metadata/metadata.php#L710))
+([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L700))
 
 Sanitization:
 
 - An attribute already in the post's markup is kept, so a value the block saved (the legacy gallery's `data-caption`) wins over the Media Library's.
-- Each such existing value is cleaned by [`metadata::safeAttribute()`](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/metadata/metadata.php#L618): **url** through [`esc_url_raw()`](https://developer.wordpress.org/reference/functions/esc_url_raw/) with `http` and `https` only; **number** kept only if numeric; **html** through [`wp_kses_post()`](https://developer.wordpress.org/reference/functions/wp_kses_post/).
-- In the browser, the title, caption and description are parsed in a separate document, and scripts, styles, frames, objects, forms, event handler attributes and `javascript:`, `data:` and `vbscript:` addresses are removed before they are shown ([lightbox.js#L78](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/lightbox.js#L78)).
+- Each such existing value is cleaned by [`metadata::safeAttribute()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L608): **url** through [`esc_url_raw()`](https://developer.wordpress.org/reference/functions/esc_url_raw/) with `http` and `https` only; **number** kept only if numeric; **html** through [`wp_kses_post()`](https://developer.wordpress.org/reference/functions/wp_kses_post/).
+- In the browser, the title, caption and description are parsed in a separate document, and scripts, styles, frames, objects, forms, event handler attributes and `javascript:`, `data:` and `vbscript:` addresses are removed before they are shown ([lightbox.js#L78](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/lightbox.js#L78)).
 - The link is shown only for an `http` or `https` address.
 
 ### Core functions and APIs
@@ -172,8 +173,8 @@ Sanitization:
 
 | Cached page from | What happens |
 |---|---|
-| Before 1.10 | The page asks for `modules/slideshow/assets/js/slideshow.js`, after jQuery and Owl Carousel. That file now loads `dist/gallery-slideshow.build.js` in its place ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/slideshow/assets/js/slideshow.js#L7)). |
-| 1.6 or earlier | The galleries lack the `photopress-has-slideshow` class. On a click, if no gallery on the page has it, every `.photopress-gallery` on the page opens the slideshow, as in 1.6 ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/lightbox.js#L138)). |
+| Before 1.10 | The page asks for `modules/slideshow/assets/js/slideshow.js`, after jQuery and Owl Carousel. That file now loads `dist/gallery-slideshow.build.js` in its place ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/slideshow/assets/js/slideshow.js#L7)). |
+| 1.6 or earlier | The galleries lack the `photopress-has-slideshow` class. On a click, if no gallery on the page has it, every `.photopress-gallery` on the page opens the slideshow, as in 1.6 ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/lightbox.js#L138)). |
 
 ## Third-party integrations
 
@@ -181,7 +182,7 @@ Sanitization:
 
 See also [[Page Cache]].
 
-PhotoPress uses only Proxy Cache Purge's documented filters. It adds its event `photopress_purge_all` to `varnish_http_purge_events` and `varnish_http_purge_events_full` ([PageCache.php#L102](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/search/PageCache.php#L102)). On the first request after PhotoPress is updated, it compares the `photopress_version` option with the running version and fires that event once, which empties the whole cache ([PageCache.php#L334](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/search/PageCache.php#L334)).
+PhotoPress uses only Proxy Cache Purge's documented filters. It adds its event `photopress_purge_all` to `varnish_http_purge_events` and `varnish_http_purge_events_full` ([PageCache.php#L102](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/PageCache.php#L102)). On the first request after PhotoPress is updated, it compares the `photopress_version` option with the running version and fires that event once, which empties the whole cache ([PageCache.php#L334](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/PageCache.php#L334)).
 
 Without Proxy Cache Purge, or with it inactive, PhotoPress empties no cache. The option is still updated. Cached pages are then handled by the loader and the 1.6 fallback above.
 
@@ -191,15 +192,13 @@ These are DOM events, dispatched by the script.
 
 | Event | Dispatched on | Bubbles | When | Code |
 |---|---|---|---|---|
-| `pp-slideshow-opened` | `#lightbox-gallery` | Yes | The slideshow has opened. | [lightbox.js#L204](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/lightbox.js#L204) |
-| `pp-slideshow-closed` | `#lightbox-gallery` | Yes | The slideshow has closed. | [lightbox.js#L218](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/lightbox.js#L218) |
-| `photopress-slideshow-change` | The slideshow's `.photopress-gallery-slideshow` element | No | The current image changed; `event.detail.index` is its position, from 0. Also fired when the slideshow is built. | [slideshow.js#L286](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/shared/slideshow.js#L286) |
+| `pp-slideshow-opened` | `#lightbox-gallery` | Yes | The slideshow has opened. | [lightbox.js#L204](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/lightbox.js#L210) |
+| `pp-slideshow-closed` | `#lightbox-gallery` | Yes | The slideshow has closed. | [lightbox.js#L218](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/lightbox.js#L224) |
+| `photopress-slideshow-change` | The slideshow's `.photopress-gallery-slideshow` element | No | The current image changed; `event.detail.index` is its position, from 0. Also fired when the slideshow is built. | [slideshow.js#L286](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/slideshow.js#L286) |
 
 ## Limits, quirks and known issues
 
 - **Slideshow** on a gallery has no effect while **Slideshows** is off in the Slideshow tab.
-- A click with a modifier key (Ctrl, ⌘, Shift, Alt) on a gallery image also opens the slideshow. It does not open the image's link in a new tab.
-- **Title**, **Description** and **Link to the image's page** are hidden in the tab while **Caption info** is off, but their saved values still apply. **Caption info** turns off only the caption text.
 - The Media Library caption is shown in place of a different caption typed in the gallery. The gallery's caption is used only when the Media Library caption is empty.
 - With attachment pages off in the Pages & Search tab ([[Attachment and Taxonomy Pages]]), **Link to the image's page** links to the image file.
 - The full-screen slideshow always uses the slide transition and has no autoplay.

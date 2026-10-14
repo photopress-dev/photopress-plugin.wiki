@@ -50,7 +50,7 @@ Select a Gallery block and open the **PhotoPress** panel in the block sidebar.
 | **Column width** | Masonry only. The width of each column, 100–800 px. | 300 |
 | **Row height** | Rows and Mosaic only. The height of each row, 100–800 px. | 300 |
 | **Slideshow** | Opens the [[Full-Screen Slideshow]] when an image is clicked. Works with any layout, including Default (columns). | Off |
-| **Hide captions** | Keeps the image captions in the content but does not show them in the gallery. The gallery's own caption still shows. Works with any layout. | Off |
+| **Hide captions** | Keeps the image captions in the content but does not show them in the gallery. The gallery's own caption still shows, as does a Taxonomy Gallery's **File name and title**. Works with any layout. | Off |
 
 The gallery's spacing (block gap) sets the space between images in every layout.
 
@@ -115,7 +115,7 @@ PhotoPress sets each image's `sizes` attribute to the widest the image is shown 
 | Rows | `(max-width: Wpx) 100vw, Wpx` | image width ÷ height × **Row height**, rounded up |
 | Mosaic | `(max-width: Wpx) 100vw, Wpx` | image width ÷ height × **Row height**, rounded up |
 
-An image of unknown shape is taken as square. WordPress keeps this value when it adds `srcset`. For a lazy-loaded image WordPress puts `auto` in front of it, and a browser that supports `auto` sizes the image by its layout instead. ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L421))
+An image of unknown shape is taken as square. WordPress keeps this value when it adds `srcset`. For a lazy-loaded image WordPress puts `auto` in front of it, and a browser that supports `auto` sizes the image by its layout instead. ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L427))
 
 ### Legacy PhotoPress Gallery block
 
@@ -127,31 +127,31 @@ The layouts add attributes to the block comment and classes and CSS variables at
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`register_block_type_args`](https://developer.wordpress.org/reference/hooks/register_block_type_args/) | filter | [gallery.php#L186](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L186) | Registers the `photopress*` attributes on `core/gallery` on the server. |
-| [`render_block_data`](https://developer.wordpress.org/reference/hooks/render_block_data/) | filter | [gallery.php#L79](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L79) | Loads a gallery's images and their metadata in one query before its image blocks render, when the gallery has a layout or a slideshow, or licensing is on. |
-| [`render_block_core/gallery`](https://developer.wordpress.org/reference/hooks/render_block_this-name/) | filter | [gallery.php#L225](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L225) | Adds the layout classes, `data-pp-*` attributes and `--pp-*` variables, each image's `sizes` and `--pp-ar` (aspect ratio), the hidden-captions class, and the inline layout script. |
-| [`enqueue_block_editor_assets`](https://developer.wordpress.org/reference/hooks/enqueue_block_editor_assets/) | action | [gallery.php#L117](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L117) | Passes the layouts turned on in the Gallery tab to the editor as `window.photopressGalleryLayouts`. |
-| `blocks.registerBlockType` ([JS filter](https://developer.wordpress.org/block-editor/reference-guides/filters/block-filters/)) | filter | [gallery-layouts.js#L137](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/gallery-layouts.js#L137) | Registers the same attributes in the editor, so they are kept when the post is saved. |
-| `editor.BlockEdit` ([JS filter](https://developer.wordpress.org/block-editor/reference-guides/filters/block-filters/)) | filter | [gallery-layouts.js#L553](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/gallery-layouts.js#L553) | Adds the PhotoPress panel, the Masonry and Mosaic previews, and hides **Columns**. |
-| `editor.BlockListBlock` ([JS filter](https://developer.wordpress.org/block-editor/reference-guides/filters/block-filters/)) | filter | [gallery-layouts.js#L650](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/gallery-layouts.js#L650) | Adds the layout classes and variables to the block in the editor canvas. |
+| [`register_block_type_args`](https://developer.wordpress.org/reference/hooks/register_block_type_args/) | filter | [gallery.php#L186](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L191) | Registers the `photopress*` attributes on `core/gallery` on the server. |
+| [`render_block_data`](https://developer.wordpress.org/reference/hooks/render_block_data/) | filter | [gallery.php#L79](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L84) | Loads a gallery's images and their metadata in one query before its image blocks render, when the gallery has a layout or a slideshow, or licensing is on. |
+| [`render_block_core/gallery`](https://developer.wordpress.org/reference/hooks/render_block_this-name/) | filter | [gallery.php#L225](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L231) | Adds the layout classes, `data-pp-*` attributes and `--pp-*` variables, each image's `sizes` and `--pp-ar` (aspect ratio), the hidden-captions class, and the inline layout script. |
+| [`enqueue_block_editor_assets`](https://developer.wordpress.org/reference/hooks/enqueue_block_editor_assets/) | action | [gallery.php#L117](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L122) | Passes the layouts turned on in the Gallery tab to the editor as `window.photopressGalleryLayouts`. |
+| `blocks.registerBlockType` ([JS filter](https://developer.wordpress.org/block-editor/reference-guides/filters/block-filters/)) | filter | [gallery-layouts.js#L137](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/gallery-layouts.js#L148) | Registers the same attributes in the editor, so they are kept when the post is saved. |
+| `editor.BlockEdit` ([JS filter](https://developer.wordpress.org/block-editor/reference-guides/filters/block-filters/)) | filter | [gallery-layouts.js#L553](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/gallery-layouts.js#L564) | Adds the PhotoPress panel, the Masonry and Mosaic previews, and hides **Columns**. |
+| `editor.BlockListBlock` ([JS filter](https://developer.wordpress.org/block-editor/reference-guides/filters/block-filters/)) | filter | [gallery-layouts.js#L650](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/gallery-layouts.js#L661) | Adds the layout classes and variables to the block in the editor canvas. |
 
 Core functions and APIs relied on:
 
-- [`registerBlockVariation`](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-variations/) for the Masonry, Rows and Mosaic Gallery variations, and the **Gallery** variation that returns to columns ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/gallery-layouts.js#L145)).
+- [`registerBlockVariation`](https://developer.wordpress.org/block-editor/reference-guides/block-api/block-variations/) for the Masonry, Rows and Mosaic Gallery variations, and the **Gallery** variation that returns to columns ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/gallery-layouts.js#L156)).
 - [`WP_HTML_Tag_Processor`](https://developer.wordpress.org/reference/classes/wp_html_tag_processor/) to change the rendered gallery.
-- [`wp_get_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_metadata/) for each image's width and height ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L434)).
-- [`wp_get_inline_script_tag()`](https://developer.wordpress.org/reference/functions/wp_get_inline_script_tag/) for the inline layout script ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L321)), not printed in feeds ([`is_feed()`](https://developer.wordpress.org/reference/functions/is_feed/)).
-- [`wp_enqueue_script()`](https://developer.wordpress.org/reference/functions/wp_enqueue_script/) for `dist/gallery-layouts.build.js` (handle `photopress-gallery-layouts`, footer, no dependencies) ([code](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/modules/gallery/gallery.php#L455)).
+- [`wp_get_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_metadata/) for each image's width and height ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L440)).
+- [`wp_get_inline_script_tag()`](https://developer.wordpress.org/reference/functions/wp_get_inline_script_tag/) for the inline layout script ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L327)), not printed in feeds ([`is_feed()`](https://developer.wordpress.org/reference/functions/is_feed/)).
+- [`wp_enqueue_script()`](https://developer.wordpress.org/reference/functions/wp_enqueue_script/) for `dist/gallery-layouts.build.js` (handle `photopress-gallery-layouts`, footer, no dependencies) ([code](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L461)).
 - [`wp_add_inline_script()`](https://developer.wordpress.org/reference/functions/wp_add_inline_script/) for the editor's list of layouts.
 
 Scripts:
 
 | File | Source | Loads | Does |
 |---|---|---|---|
-| `dist/gallery-layouts-inline.build.js` | [gallery-layouts-inline.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/gallery-layouts-inline.js) | Inline, once, before the first Masonry or Mosaic gallery; a one-line call after each. | Adds the `photopress-js` class to `<html>`, lays the gallery out, adds `photopress-laid-out`. |
-| `dist/gallery-layouts.build.js` | [gallery-layouts.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/frontend/gallery-layouts.js) | Footer, on pages with a Masonry or Mosaic gallery. | Lays out again and on width changes ([`ResizeObserver`](https://developer.mozilla.org/docs/Web/API/ResizeObserver)). |
+| `dist/gallery-layouts-inline.build.js` | [gallery-layouts-inline.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/gallery-layouts-inline.js) | Inline, once, before the first Masonry or Mosaic gallery; a one-line call after each. | Adds the `photopress-js` class to `<html>`, lays the gallery out, adds `photopress-laid-out`. |
+| `dist/gallery-layouts.build.js` | [gallery-layouts.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/gallery-layouts.js) | Footer, on pages with a Masonry or Mosaic gallery. | Lays out again and on width changes ([`ResizeObserver`](https://developer.mozilla.org/docs/Web/API/ResizeObserver)). |
 
-Both use the same layout code as the editor: [masonry.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/shared/gallery-layout/masonry.js#L129) and [justify.js](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/shared/gallery-layout/justify.js#L49). The styles are in [src/variations/style.scss](https://github.com/photopress-dev/photopress-plugin/blob/04f8b94/src/variations/style.scss).
+Both use the same layout code as the editor: [masonry.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/gallery-layout/masonry.js#L129) and [justify.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/gallery-layout/justify.js#L49). The styles are in [src/variations/style.scss](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/variations/style.scss).
 
 Data stored:
 
