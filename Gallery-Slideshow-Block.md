@@ -12,19 +12,19 @@ The Gallery Slideshow block (`photopress/gallery-slideshow`) shows the images of
 ## Using it
 
 1. Add a Gallery block to the page and add its images.
-2. Insert the **Gallery Slideshow** block. It is in the Media category; "slideshow", "carousel" and "slider" find it.
+2. Insert the **Gallery Slideshow** block. It is in the Media category. Searching for "slideshow", "carousel" or "slider" finds it.
 3. In the block's placeholder, choose the gallery. You can also choose it later in **Source › Gallery**.
 4. To show visitors only the slideshow, turn on **Hide the gallery**.
 
-![The Source panel](images/editor-gallery-slideshow-source.png)
+![The Source panel](images/editor-gallery-slideshow-source.png)\
 *The Source panel, with a gallery chosen.*
 
 In the editor the block shows the gallery's first image, its caption, a "1 of N" count and, with thumbnails on, the thumbnail row. The full slideshow runs on the page.
 
-![The Gallery Slideshow block in the editor](images/editor-gallery-slideshow-canvas.png)
+![The Gallery Slideshow block in the editor](images/editor-gallery-slideshow-canvas.png)\
 *The editor preview, with thumbnails on.*
 
-![The Gallery Slideshow block on a page](images/gallery-slideshow-block.png)
+![The Gallery Slideshow block on a page](images/gallery-slideshow-block.png)\
 *A Gallery Slideshow block above its gallery.*
 
 ## Settings
@@ -40,7 +40,7 @@ The slideshow finds its gallery by the gallery's HTML anchor. If no gallery on t
 
 ### Slideshow
 
-![The Slideshow panel](images/editor-gallery-slideshow-settings.png)
+![The Slideshow panel](images/editor-gallery-slideshow-settings.png)\
 *The Slideshow panel.*
 
 | Control | What it does | Default |
@@ -55,11 +55,11 @@ The slideshow finds its gallery by the gallery's HTML anchor. If no gallery on t
 | **Show captions** | Each image's caption with its slide. | On |
 | **Caption position** | **Below**, **Left** or **Right**. On phones, captions are always below the image. | Below |
 | **Caption padding (px)** | 0–100. Space around the caption. | 0 |
-| **Caption max width (%)** | 0–100, in steps of 5. A share of the slideshow's width; 0 or 100 for no limit. Captions stay at least about 50 characters wide (24em), or the full width where that is less. | 75 |
+| **Caption max width (%)** | 0–100, in steps of 5. A share of the slideshow's width. 0 or 100 means no limit. Captions stay at least about 50 characters wide (24em), or the full width where that is less. | 75 |
 
 The three caption controls show while **Show captions** is on.
 
-![Caption widths on a desktop and a phone](images/wporg-screenshot-7.png)
+![Caption widths on a desktop and a phone](images/wporg-screenshot-7.png)\
 *Caption max width on a desktop, and full-width captions on a phone.*
 
 ### Gallery link
@@ -89,7 +89,7 @@ Shown while **Hide the gallery** is off.
 
 - No slide, caption included, is taller than the visible window less **Height offset** and less the thumbnail row. On phones the visible height is the one with the browser's bars shown (`svh`).
 - The slideshow is as tall as its tallest slide at its width, and keeps that height from slide to slide, so the page does not move. A shorter image sits in the middle.
-- Each image is as large as fits, keeping its shape. A caption to the side takes its room from the image's width; a caption below takes it from the image's height.
+- Each image is as large as fits, keeping its shape. A caption to the side takes its room from the image's width. A caption below takes it from the image's height.
 
 ### Captions
 
@@ -108,10 +108,10 @@ The caption is the image's Media Library caption, from [`wp_get_attachment_capti
 
 The mouse navigates on the press, not on release. Links, the return button and the thumbnails keep their own behavior. Going from the last image to the first, or back, is instant. For visitors who ask for reduced motion, every change is instant.
 
-![The Gallery Slideshow block moved by presses](images/wporg-screenshot-6.gif)
+![The Gallery Slideshow block moved by presses](images/wporg-screenshot-6.gif)\
 *Presses on the right and left halves move the slideshow.*
 
-![The Gallery Slideshow block with thumbnails](images/gallery-slideshow-block-thumbnails.png)
+![The Gallery Slideshow block with thumbnails](images/gallery-slideshow-block-thumbnails.png)\
 *Show thumbnails on. The current thumbnail is brought to the middle of the row.*
 
 ### Gallery navigation
@@ -162,38 +162,38 @@ WordPress gives each slide image the default `sizes` of the chosen image size. T
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`render_block_core/gallery`](https://developer.wordpress.org/reference/hooks/render_block_this-name/) | filter | [GallerySlideshow.php#L166](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L166) | Hides a gallery that a Gallery Slideshow block in the same post shows with **Hide the gallery** on. |
+| [`render_block_core/gallery`](https://developer.wordpress.org/reference/hooks/render_block_this-name/) | filter | [GallerySlideshow.php#L166](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L166) | Hides a gallery that a Gallery Slideshow block in the same post shows with **Hide the gallery** on. |
 
 Registration:
 
-- [`register_block_type()`](https://developer.wordpress.org/reference/functions/register_block_type/) from [block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/blocks/gallery-slideshow/block.json), with [`GallerySlideshow::render()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L28) as its `render_callback` ([gallery.php#L52](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L52)). The block saves only its attributes; its `save` returns `null`.
-- On WordPress 6.7 and later, [`wp_register_block_metadata_collection()`](https://developer.wordpress.org/reference/functions/wp_register_block_metadata_collection/) registers the built manifest in `dist/blocks-manifest/`, so block.json is not read on each request ([class-util.php#L50](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/framework/class-util.php#L50)).
-- `viewScript` is `photopress-gallery-slideshow` (`dist/gallery-slideshow.build.js`), so the script loads only on pages where the block renders. It is registered with [`wp_register_script()`](https://developer.wordpress.org/reference/functions/wp_register_script/) in the footer with `defer` ([gallery.php#L42](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/gallery.php#L42)). The [[Full-Screen Slideshow]] uses the same script.
+- [`register_block_type()`](https://developer.wordpress.org/reference/functions/register_block_type/) from [block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/blocks/gallery-slideshow/block.json), with [`GallerySlideshow::render()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L28) as its `render_callback` ([gallery.php#L52](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/gallery.php#L52)). The block saves only its attributes. Its `save` returns `null`.
+- On WordPress 6.7 and later, [`wp_register_block_metadata_collection()`](https://developer.wordpress.org/reference/functions/wp_register_block_metadata_collection/) registers the built manifest in `dist/blocks-manifest/`, so block.json is not read on each request ([class-util.php#L50](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/framework/class-util.php#L50)).
+- `viewScript` is `photopress-gallery-slideshow` (`dist/gallery-slideshow.build.js`), so the script loads only on pages where the block renders. It is registered with [`wp_register_script()`](https://developer.wordpress.org/reference/functions/wp_register_script/) in the footer with `defer` ([gallery.php#L42](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/gallery.php#L42)). The [[Full-Screen Slideshow]] uses the same script.
 - `style` is `photopress-frontend` (`dist/blocks.style.build.css`).
 - `usesContext`: `postId`. The block reads the gallery from that post, or from [`get_the_ID()`](https://developer.wordpress.org/reference/functions/get_the_id/).
 
 Core functions relied on:
 
-- [`parse_blocks()`](https://developer.wordpress.org/reference/functions/parse_blocks/) and [`get_post()`](https://developer.wordpress.org/reference/functions/get_post/) to find the gallery by its anchor, at any depth ([findGallery](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L233)). The anchor is read from the block's `anchor` attribute, or else from the `id` of the gallery's saved markup ([anchorOf](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L254)).
-- [`has_block()`](https://developer.wordpress.org/reference/functions/has_block/) to check for the block before looking for galleries to hide ([hiddenGalleries](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L194)).
-- [`wp_get_attachment_image()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_image/) for each slide's image, and [`WP_HTML_Tag_Processor`](https://developer.wordpress.org/reference/classes/wp_html_tag_processor/) to defer it ([prepareImage](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L126)).
+- [`parse_blocks()`](https://developer.wordpress.org/reference/functions/parse_blocks/) and [`get_post()`](https://developer.wordpress.org/reference/functions/get_post/) to find the gallery by its anchor, at any depth ([findGallery](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L233)). The anchor is read from the block's `anchor` attribute, or else from the `id` of the gallery's saved markup ([anchorOf](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L254)).
+- [`has_block()`](https://developer.wordpress.org/reference/functions/has_block/) to check for the block before looking for galleries to hide ([hiddenGalleries](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L194)).
+- [`wp_get_attachment_image()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_image/) for each slide's image, and [`WP_HTML_Tag_Processor`](https://developer.wordpress.org/reference/classes/wp_html_tag_processor/) to defer it ([prepareImage](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L126)).
 - [`wp_get_attachment_caption()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_caption/) and [`wp_kses_post()`](https://developer.wordpress.org/reference/functions/wp_kses_post/) for captions.
 - [`get_block_wrapper_attributes()`](https://developer.wordpress.org/reference/functions/get_block_wrapper_attributes/) for the wrapper, its classes, `data-*` attributes and CSS variables.
-- [`block_core_gallery_resolve_dynamic_source()`](https://developer.wordpress.org/reference/functions/block_core_gallery_resolve_dynamic_source/), when it exists, for a dynamic gallery ([imageIds](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/GallerySlideshow.php#L275)).
+- [`block_core_gallery_resolve_dynamic_source()`](https://developer.wordpress.org/reference/functions/block_core_gallery_resolve_dynamic_source/), when it exists, for a dynamic gallery ([imageIds](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/GallerySlideshow.php#L275)).
 
 Scripts and styles:
 
 | Source | Does |
 |---|---|
-| [src/frontend/gallery-slideshow.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/gallery-slideshow.js#L13) | Starts a slideshow on each `.wp-block-photopress-gallery-slideshow`, and the full-screen slideshow if the page has one. |
-| [src/shared/slideshow.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/slideshow.js#L53) | Slides, loading, `sizes`, thumbnails, arrow keys, autoplay ([L338](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/slideshow.js#L338)), gallery navigation ([L370](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/slideshow.js#L383)). |
-| [src/shared/press-navigation.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/press-navigation.js#L28) | Press, swipe and tap navigation, and the chevron. |
-| [src/blocks/gallery-slideshow/edit.js](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/blocks/gallery-slideshow/edit.js#L48) | The editor preview and the sidebar. |
-| [src/blocks/gallery-slideshow/style.scss](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/blocks/gallery-slideshow/style.scss) | Styles, shared with the full-screen slideshow. |
+| [src/frontend/gallery-slideshow.js](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/frontend/gallery-slideshow.js#L13) | Starts a slideshow on each `.wp-block-photopress-gallery-slideshow`, and the full-screen slideshow if the page has one. |
+| [src/shared/slideshow.js](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/shared/slideshow.js#L53) | Slides, loading, `sizes`, thumbnails, arrow keys, autoplay ([L338](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/shared/slideshow.js#L338)), gallery navigation ([L383](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/shared/slideshow.js#L383)). |
+| [src/shared/press-navigation.js](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/shared/press-navigation.js#L28) | Press, swipe and tap navigation, and the chevron. |
+| [src/blocks/gallery-slideshow/edit.js](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/blocks/gallery-slideshow/edit.js#L48) | The editor preview and the sidebar. |
+| [src/blocks/gallery-slideshow/style.scss](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/blocks/gallery-slideshow/style.scss) | Styles, shared with the full-screen slideshow. |
 
 ### Data stored
 
-Block attributes, in the block comment ([block.json#L10](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/blocks/gallery-slideshow/block.json#L10)):
+Block attributes, in the block comment ([block.json#L10](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/blocks/gallery-slideshow/block.json#L10)):
 
 | Attribute | Type | Default | Control |
 |---|---|---|---|
@@ -205,7 +205,7 @@ Block attributes, in the block comment ([block.json#L10](https://github.com/phot
 | `maxHeightOffset` | number | `0` | **Height offset (px)** |
 | `sizeSlug` | string | `large` | **Image size** |
 | `showThumbnails` | boolean | `false` | **Show thumbnails** |
-| `thumbnailHeight` | number | `100` | **Thumbnail height (px)**; clamped to 40–300 on render |
+| `thumbnailHeight` | number | `100` | **Thumbnail height (px)**. Clamped to 40–300 on render. |
 | `showCaptions` | boolean | `true` | **Show captions** |
 | `captionPosition` | `below`, `left`, `right` | `below` | **Caption position** |
 | `captionPadding` | number | `0` | **Caption padding (px)** |
@@ -219,7 +219,7 @@ Choosing a gallery with no anchor also sets that gallery's `anchor` attribute.
 
 ### Jetpack Slideshow with "Slideshow Source: Gallery"
 
-A Jetpack Slideshow block (`jetpack/slideshow`) set up by the "Slideshow Source: Gallery" plugin can be converted with **Transform** › **Gallery Slideshow** ([transforms.js#L16](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/blocks/gallery-slideshow/transforms.js#L16)). The transform uses the block editor's transforms API.
+A [Jetpack](https://wordpress.org/plugins/jetpack/) Slideshow block (`jetpack/slideshow`) set up by the "Slideshow Source: Gallery" plugin can be converted with **Transform** › **Gallery Slideshow** ([transforms.js#L16](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/blocks/gallery-slideshow/transforms.js#L16)). The transform uses the block editor's transforms API.
 
 | Jetpack Slideshow attribute | Gallery Slideshow attribute |
 |---|---|
@@ -239,8 +239,8 @@ The transform is offered only for a Jetpack Slideshow that has `paaSourceGallery
 
 | Name | Kind | Details | Code |
 |---|---|---|---|
-| `photopress-slideshow-change` | DOM event | Dispatched on the block's root element when the current image changes, and once when the slideshow starts. `event.detail.index` is the image's position, from 0. Does not bubble. | [slideshow.js#L286](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/shared/slideshow.js#L286) |
-| `element.photopressSlideshow` | JavaScript property | Set on each block's root element once its slideshow starts: `show( index )`, `next()`, `prev()`, `current()`, `destroy()`. | [gallery-slideshow.js#L16](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/frontend/gallery-slideshow.js#L16) |
+| `photopress-slideshow-change` | DOM event | Dispatched on the block's root element when the current image changes, and once when the slideshow starts. `event.detail.index` is the image's position, from 0. Does not bubble. | [slideshow.js#L286](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/shared/slideshow.js#L286) |
+| `element.photopressSlideshow` | JavaScript property | Set on each block's root element once its slideshow starts: `show( index )`, `next()`, `prev()`, `current()`, `destroy()`. | [gallery-slideshow.js#L16](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/frontend/gallery-slideshow.js#L16) |
 
 ## Limits, quirks and known issues
 
@@ -248,7 +248,7 @@ The transform is offered only for a Jetpack Slideshow that has `paaSourceGallery
 - If two galleries have the same anchor, the first one is used.
 - Changing the gallery's HTML anchor after choosing it breaks the link. The **Source** panel then shows the warning, and the page shows nothing.
 - The caption is always the Media Library caption. A different caption typed into the gallery is not shown.
-- The **Gallery link** panel is hidden while **Hide the gallery** is on; its saved values are kept.
+- The **Gallery link** panel is hidden while **Hide the gallery** is on. Its saved values are kept.
 
 ## Related
 

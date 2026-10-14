@@ -12,7 +12,7 @@ PhotoPress writes your licensing information into each image file's XMP metadata
 
 Open **PhotoPress › Settings** and select the **Metadata** tab.
 
-![The Licensing card with Licensor Name, Web Statement of Rights URL and Licensing URL filled in](images/settings-metadata-licensing.png)
+![The Licensing card with Licensor Name, Web Statement of Rights URL and Licensing URL filled in](images/settings-metadata-licensing.png)\
 *The Licensing card.*
 
 | Control | What it does | Default |
@@ -24,7 +24,7 @@ Open **PhotoPress › Settings** and select the **Metadata** tab.
 | **Save** | Saves the three fields. Refuses to save unless all three are filled in and both URLs are valid. | — |
 | **Save and reprocess all images** | Saves, then starts the **Reprocess licensing metadata** job over every image, after a confirmation. | — |
 
-Licensing applies only while the switch is on **and** all three fields are filled in and saved ([metadata.php#L345](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L335)). Until then the card shows a warning, nothing is written into files, and no structured data is added to pages.
+Licensing applies only while the switch is on **and** all three fields are filled in and saved ([metadata.php#L335](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L335)). Until then the card shows a warning, nothing is written into files, and no structured data is added to pages.
 
 The job's progress shows under the card, with **Cancel** while it runs.
 
@@ -38,13 +38,13 @@ The job's progress shows under the card, with **Cancel** while it runs.
 | File replaced through PhotoPress's replace route | The new file, as for an upload. |
 | **Reprocess licensing metadata** (job `metadata.license`) | Every file of each image on this server: the attached file, the original it was scaled from, and each size. |
 
-On upload, only raster images are written: MIME types `image/*` other than `image/svg+xml` ([metadata.php#L1726](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L1719)). An upload is never stopped by a licensing failure.
+On upload, only raster images are written: MIME types `image/*` other than `image/svg+xml` ([metadata.php#L1719](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1719)). An upload is never stopped by a licensing failure.
 
 The job works five images per batch, for up to ten seconds, rests between batches, and waits while the server is busy.
 
 ### What is written
 
-PhotoPress merges the license into the file's existing XMP packet ([metadata.php#L1941](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L1934)):
+PhotoPress merges the license into the file's existing XMP packet ([metadata.php#L1934](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1934)):
 
 - Every other XMP property stays: title, keywords, rating, creator, Lightroom settings.
 - Any `xmpRights:WebStatement` or `plus:Licensor` the file has is removed first, as an element or an attribute, wherever it sits. A second run adds no duplicates.
@@ -54,7 +54,7 @@ PhotoPress merges the license into the file's existing XMP packet ([metadata.php
 
 ### Writing without re-encoding
 
-`XmpFile` replaces the XMP packet inside the file and copies every other byte, so the image keeps the pixels and encoding it was exported with ([XmpFile.php](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/XmpFile.php)).
+`XmpFile` replaces the XMP packet inside the file and copies every other byte, so the image keeps the pixels and encoding it was exported with ([XmpFile.php](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/XmpFile.php)).
 
 | Format | Where the packet goes |
 |---|---|
@@ -65,7 +65,7 @@ PhotoPress merges the license into the file's existing XMP packet ([metadata.php
 | TIFF | Tag 700 in a copy of the first directory, appended at the end of the file. Nothing in the file moves. |
 | HEIC, AVIF | A new `mime` item in a new `mdat` box at the end, linked to the primary image |
 
-Each write ([XmpFile.php#L86](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/XmpFile.php#L86)):
+Each write ([XmpFile.php#L86](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/XmpFile.php#L86)):
 
 1. Merges the license into the packet the file has. When the result equals that packet, it stops: the file, its date, and copies of it elsewhere are left alone.
 2. Writes a temporary file (`pp-xmp-*`) in the file's own folder.
@@ -85,29 +85,29 @@ These are not written by `XmpFile`:
 
 ### The Imagick fallback
 
-On upload only, a file `XmpFile` cannot write is written with Imagick, which re-encodes the image ([metadata.php#L1768](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L1761)):
+On upload only, a file `XmpFile` cannot write is written with Imagick, which re-encodes the image ([metadata.php#L1761](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1761)):
 
 - Not when the failure was a write failure (a full disk, a read-only folder): the file is left as it is.
 - Imagick reads the file's XMP profile, sets the merged packet, and writes the image to a temporary file (`pp-license-*`) in the same folder.
-- The temporary file replaces the upload only when it is non-empty and `getimagesize()` reads it ([metadata.php#L1889](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L1882)). It is given the original's permissions.
+- The temporary file replaces the upload only when it is non-empty and `getimagesize()` reads it ([metadata.php#L1882](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1882)). It is given the original's permissions.
 - If PHP's temporary file lands outside that folder, the write is refused, so the rename stays on one file system.
 
 The **Reprocess licensing metadata** job does not use Imagick. A file it cannot write is left as it is.
 
 ### Recorded failures
 
-When the license could not be written, PhotoPress records why on the image, in the `_photopress_license_error` post meta: the message and the time ([metadata.php#L1842](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L1835)). The job's message names each file that failed. A later successful write deletes the record.
+When the license could not be written, PhotoPress records why on the image, in the `_photopress_license_error` post meta: the message and the time ([metadata.php#L1835](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1835)). The job's message names each file that failed. A later successful write deletes the record.
 
 While a record exists, the image's attachment details in the Media Library and its edit screen show a **License** field in red:
 
-![The License notice on an image's edit screen](images/media-license-error.png)
+![The License notice on an image's edit screen](images/media-license-error.png)\
 *An image whose license could not be written: the date, the reason, and what to run.*
 
 The job's errors also show with its progress under the card.
 
 ### Structured data
 
-PhotoPress prints one `<script type="application/ld+json">` element holding a list with a `schema.org` `ImageObject` per image ([metadata.php#L802](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L792)):
+PhotoPress prints one `<script type="application/ld+json">` element holding a list with a `schema.org` `ImageObject` per image ([metadata.php#L792](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L792)):
 
 ```json
 [
@@ -132,26 +132,26 @@ Each image is given once per page. The footer adds only images no block gave. Th
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`pre_move_uploaded_file`](https://developer.wordpress.org/reference/hooks/pre_move_uploaded_file/) | filter, priority 1 | [metadata.php#L103](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L112) | Writes the license into the uploaded file. Returns the value it was given, so WordPress, or another plugin's decision, still moves the file. |
-| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L105](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L114) | Records the upload's result on the image made from it. |
-| `photopress_attachment_file_replaced` | action (PhotoPress) | [metadata.php#L106](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L115) | Records a replaced file's result on the image. |
-| [`render_block`](https://developer.wordpress.org/reference/hooks/render_block/) | filter, priority 11 | [metadata.php#L108](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L117) | Adds the JSON-LD after Image blocks and legacy PhotoPress Galleries. |
-| [`wp_footer`](https://developer.wordpress.org/reference/hooks/wp_footer/) | action | [metadata.php#L115](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L124) | Adds the JSON-LD of an attachment page's, search's or archive's images. |
-| [`attachment_fields_to_edit`](https://developer.wordpress.org/reference/hooks/attachment_fields_to_edit/) | filter | [metadata.php#L112](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L121) | Shows a recorded failure as the License field. |
-| [`image_strip_meta`](https://developer.wordpress.org/reference/hooks/image_strip_meta/) | filter | [metadata.php#L118](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L127) | Returns the `strip_metadata_from_resized_image` setting, false by default, so the Imagick editor keeps the file's metadata, license included, in the sizes it makes. The setting has no control on the tab. |
+| [`pre_move_uploaded_file`](https://developer.wordpress.org/reference/hooks/pre_move_uploaded_file/) | filter, priority 1 | [metadata.php#L112](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L112) | Writes the license into the uploaded file. Returns the value it was given, so WordPress, or another plugin's decision, still moves the file. |
+| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L114](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L114) | Records the upload's result on the image made from it. |
+| `photopress_attachment_file_replaced` | action (PhotoPress) | [metadata.php#L115](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L115) | Records a replaced file's result on the image. |
+| [`render_block`](https://developer.wordpress.org/reference/hooks/render_block/) | filter, priority 11 | [metadata.php#L117](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L117) | Adds the JSON-LD after Image blocks and legacy PhotoPress Galleries. |
+| [`wp_footer`](https://developer.wordpress.org/reference/hooks/wp_footer/) | action | [metadata.php#L124](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L124) | Adds the JSON-LD of an attachment page's, search's or archive's images. |
+| [`attachment_fields_to_edit`](https://developer.wordpress.org/reference/hooks/attachment_fields_to_edit/) | filter | [metadata.php#L121](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L121) | Shows a recorded failure as the License field. |
+| [`image_strip_meta`](https://developer.wordpress.org/reference/hooks/image_strip_meta/) | filter | [metadata.php#L127](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L127) | Returns the `strip_metadata_from_resized_image` setting, false by default, so the Imagick editor keeps the file's metadata, license included, in the sizes it makes. The setting has no control on the tab. |
 
-The first four are added only while licensing applies; the check runs on [`init`](https://developer.wordpress.org/reference/hooks/init/), so a change takes effect on the next request.
+The first four are added only while licensing applies. The check runs on [`init`](https://developer.wordpress.org/reference/hooks/init/), so a change takes effect on the next request.
 
 Core functions relied on: [`get_attached_file()`](https://developer.wordpress.org/reference/functions/get_attached_file/), [`wp_get_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_metadata/) (`original_image` and `sizes`), [`wp_update_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_update_attachment_metadata/), [`wp_get_attachment_url()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_url/), [`wp_json_encode()`](https://developer.wordpress.org/reference/functions/wp_json_encode/), [`is_attachment()`](https://developer.wordpress.org/reference/functions/is_attachment/), [`is_search()`](https://developer.wordpress.org/reference/functions/is_search/), [`is_archive()`](https://developer.wordpress.org/reference/functions/is_archive/).
 
-PhotoPress's replace route passes the new file through [`wp_handle_sideload()`](https://developer.wordpress.org/reference/functions/wp_handle_sideload/), so `pre_move_uploaded_file` runs as for an upload ([MediaRest.php#L311](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/media/MediaRest.php#L311)).
+PhotoPress's replace route passes the new file through [`wp_handle_sideload()`](https://developer.wordpress.org/reference/functions/wp_handle_sideload/), so `pre_move_uploaded_file` runs as for an upload ([MediaRest.php#L311](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/media/MediaRest.php#L311)).
 
 ### Data stored
 
 | Name | Kind | Holds |
 |---|---|---|
-| `photopress_core_metadata` | option | `embed_licensor_enable`, `licensor_name`, `web_statement_of_rights`, `licensor_url`. Read and written through `/wp/v2/settings`; the URLs are cleaned with [`esc_url_raw()`](https://developer.wordpress.org/reference/functions/esc_url_raw/). |
-| `_photopress_license_error` | post meta | `message` and `time` of the last failure; deleted on success |
+| `photopress_core_metadata` | option | `embed_licensor_enable`, `licensor_name`, `web_statement_of_rights`, `licensor_url`. Read and written through `/wp/v2/settings`. The URLs are cleaned with [`esc_url_raw()`](https://developer.wordpress.org/reference/functions/esc_url_raw/). |
+| `_photopress_license_error` | post meta | `message` and `time` of the last failure. Deleted on success. |
 
 ### REST
 
@@ -161,9 +161,9 @@ The job starts through `POST /photopress/v1/jobs` with `type` `metadata.license`
 
 ### WP Offload Media
 
-PhotoPress does not call WP Offload Media. After the job writes any file of an image, it calls the core function [`wp_update_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_update_attachment_metadata/) with the image's unchanged metadata ([metadata.php#L1680](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L1670)). WP Offload Media acts on that update and uploads the image's files again. The image is then announced with `photopress_image_files_rewritten`, and its files are cleared from CloudFront when the job ends ([[Offload Media and CDN]]). When no file changed, as on a second run, nothing is updated, uploaded or cleared.
+PhotoPress does not call [WP Offload Media](https://wordpress.org/plugins/amazon-s3-and-cloudfront/). After the job writes any file of an image, it calls the core function [`wp_update_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_update_attachment_metadata/) with the image's unchanged metadata ([metadata.php#L1670](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1670)). WP Offload Media acts on that update and uploads the image's files again. The image is then announced with `photopress_image_files_rewritten`, and its files are cleared from CloudFront when the job ends ([[Offload Media and CDN]]). When no file changed, as on a second run, nothing is updated, uploaded or cleared.
 
-The job writes only files present on this server. Files WP Offload Media removed from the server are skipped; an image with none of its files here fails with "The file of image N is missing."
+The job writes only files present on this server. Files WP Offload Media removed from the server are skipped. An image with none of its files here fails with "The file of image N is missing."
 
 Without WP Offload Media, the metadata update has no further effect.
 

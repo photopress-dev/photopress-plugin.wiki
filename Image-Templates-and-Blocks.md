@@ -1,13 +1,12 @@
 # Image Templates and Blocks
 
-PhotoPress gives block themes two templates: **Image Archives**, for the archive pages of image taxonomy terms, and **Image Pages**, for an image's own page. They are built from the Taxonomy Gallery, the **Attachment Image** block and the **Image Metadata** block, which you can also place in your own templates. The legacy **Display Taxonomies** and **Display Image Exif** widgets remain for classic themes.
+PhotoPress gives block themes two templates: **Image Archives**, for the archive pages of image taxonomy terms, and **Image Pages**, for an image's own page. They are built from the Taxonomy Gallery, the **Attachment Image** block and the **Image Metadata** block, which you can also place in your own templates.
 
 ## Requirements
 
 - Templates: WordPress 6.7 or later ([`register_block_template()`](https://developer.wordpress.org/reference/functions/register_block_template/)) and a block theme. On WordPress 6.6 the blocks work and the templates are not registered.
 - The templates use the theme's `header` and `footer` template parts.
 - Image Archives: image taxonomies, from the Metadata tab's **Image Taxonomies** switch or any taxonomy registered for attachments alone.
-- Widgets: a classic theme with a widget area, or the widgets screen.
 
 ## Settings
 
@@ -18,10 +17,10 @@ Open **PhotoPress › Settings › Pages & Search**. Each template is offered wh
 | **Attachment pages** | Gives each image a page of its own. While on, the **Image Pages** template is offered. Off, an image's page address and links to it go to the image file | WordPress's own Attachment pages setting until saved: off on sites installed since WordPress 6.4, on for older sites |
 | **Image taxonomy pages** | Gives each term of an image taxonomy an archive page of its images. While on, the **Image Archives** template is offered. Off, the terms are kept and shown without links | On |
 
-![The Attachment pages switch](images/settings-pages-and-search-attachment-pages.png)
+![The Attachment pages switch](images/settings-pages-and-search-attachment-pages.png)\
 *Attachment pages, in the Pages & Search tab.*
 
-![The Image taxonomy pages switch](images/settings-pages-and-search-image-taxonomy-pages.png)
+![The Image taxonomy pages switch](images/settings-pages-and-search-image-taxonomy-pages.png)\
 *Image taxonomy pages, in the Pages & Search tab.*
 
 ## Templates
@@ -36,7 +35,7 @@ The archive page of a term of an image taxonomy, such as a keyword or a camera. 
 4. A [[Taxonomy Gallery]] with the archive source: the archive's images, in the Masonry layout, linked to their image pages, at the Large size, wide, with captions hidden. Links to the archive's other pages follow it.
 5. The footer template part.
 
-![The Image Archives template on the front end](images/image-archive.png)
+![The Image Archives template on the front end](images/image-archive.png)\
 *A keyword's archive with the Image Archives template.*
 
 ### Image Pages (`attachment`)
@@ -51,14 +50,14 @@ An image's own page. It holds:
 6. **Image Metadata** with the exposure details: camera model, aperture, shutter speed, ISO, focal length and date taken, unlinked.
 7. The footer template part.
 
-![The Image Pages template on the front end](images/image-page.png)
+![The Image Pages template on the front end](images/image-page.png)\
 *An image's page with the Image Pages template.*
 
 ### Editing them
 
 Open Appearance › Editor › Templates. The templates are listed as **Image Archives** and **Image Pages**, described as "From PhotoPress."
 
-![The PhotoPress templates in the Site Editor](images/site-editor-templates.png)
+![The PhotoPress templates in the Site Editor](images/site-editor-templates.png)\
 *Image Archives and Image Pages in the Site Editor's template list.*
 
 PhotoPress writes nothing to the theme or the database. Editing a template in the Site Editor saves the edited copy for the theme. **Reset** in the Site Editor brings back PhotoPress's version.
@@ -72,7 +71,7 @@ The theme's template wins when it has one of the same name or a more specific on
 | Image taxonomy archive | `taxonomy-<taxonomy>-<term>`, `taxonomy-<taxonomy>`, **`taxonomy-attachment`**, `taxonomy`, `archive`, `index` | `taxonomy-attachment` |
 | Image page | `<type>-<subtype>` (for example `image-jpeg`), `<subtype>` (`jpeg`), `<type>` (`image`), **`attachment`**, `single-attachment-<slug>`, `single-attachment`, `single`, `singular`, `index` | `attachment` |
 
-WordPress has no `taxonomy-attachment` step. PhotoPress adds it before `taxonomy` for archives of taxonomies registered for attachments alone, unless the list has it already, as themes built on the Frame framework (Ansel, Dorthea) do ([withTaxonomyAttachment](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L79)). This also applies to classic themes: a `taxonomy-attachment.php` file in the theme is used for those archives.
+WordPress has no `taxonomy-attachment` step. PhotoPress adds it before `taxonomy` for archives of taxonomies registered for attachments alone, unless the list has it already, as themes built on the Frame framework (Ansel, Dorthea) do ([withTaxonomyAttachment](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L79)). This also applies to classic themes: a `taxonomy-attachment.php` file in the theme is used for those archives.
 
 A theme's `taxonomy.html`, `archive.html`, `single.html` or `singular.html` does not replace PhotoPress's templates. A theme's `image.html` replaces Image Pages.
 
@@ -94,16 +93,16 @@ On an image page, WordPress puts the image before the description in the post co
 
 ### Image Metadata
 
-The metadata of the current image: its taxonomy terms, such as keywords, people and places, and the exposure details from its file. The block was named **Image Taxonomies** before; its block name is still `photopress/image-taxonomies`.
+The metadata of the current image: its taxonomy terms, such as keywords, people and places, and the exposure details from its file. The block was named **Image Taxonomies** before. Its block name is still `photopress/image-taxonomies`.
 
-![The Rows panel](images/editor-image-metadata-panel.png)
+![The Rows panel](images/editor-image-metadata-panel.png)\
 *The Rows panel.*
 
 **Rows panel.** A checklist of the taxonomies visitors may see, then the exposure details: **Camera model**, **Aperture**, **Shutter speed**, **ISO**, **Focal length** and **Date taken**. Check the rows to show. Use **Move up** and **Move down** to order the checked rows. With none checked, the block shows every public taxonomy registered for attachments, in registration order, and no exposure details. A row saved for a taxonomy no longer registered or public stays listed under its name so you can uncheck it.
 
 **Display panel.**
 
-![The Display panel](images/editor-image-metadata-display.png)
+![The Display panel](images/editor-image-metadata-display.png)\
 *The Display panel.*
 
 | Control | What it does | Default |
@@ -132,7 +131,7 @@ The block also supports wide and full alignment, margin, padding, font size, lin
 
 In the editor, the block previews the current image's rows from the server. In a template it shows a placeholder.
 
-![The Image Metadata block on an image page](images/image-metadata-block.png)
+![The Image Metadata block on an image page](images/image-metadata-block.png)\
 *Image Metadata rows on an image page.*
 
 ### Search Summary and Search Posts
@@ -142,6 +141,8 @@ Two blocks for search results pages, used by the Image Search template. **Search
 
 
 ## Legacy widgets
+
+The **Display Taxonomies** and **Display Image Exif** widgets are kept so that sites that placed them before keep working. New sites should use the Image Metadata block. The widgets need a classic theme with a widget area.
 
 | Widget | Setting | Shows |
 |---|---|---|
@@ -156,42 +157,42 @@ Both have a **Title:** setting and render the same markup as the Image Metadata 
 - Display Taxonomies becomes a block with **Link terms** and **Show labels** on. Display Image Exif becomes a block with **Link terms** off and **Show labels** on.
 - The widget's title becomes a **Heading** block, level 2, above it.
 
-With the Metadata tab's **Image Taxonomies** switch on, PhotoPress also registers a widget area named **Image Page**. PhotoPress does not display it; a classic theme shows it only where the theme calls it.
+With the Metadata tab's **Image Taxonomies** switch on, PhotoPress also registers a widget area named **Image Page**. PhotoPress does not display it. A classic theme shows it only where the theme calls it.
 
 ## WordPress integration
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`taxonomy_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageTemplates.php#L46](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L46) | Adds `taxonomy-attachment` before `taxonomy` on archives of attachment-only taxonomies ([addTaxonomyAttachment](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L61)) |
-| [`the_content`](https://developer.wordpress.org/reference/hooks/the_content/) | filter (removed) | [ImageTemplates.php#L475](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L489) | The Attachment Image block removes [`prepend_attachment()`](https://developer.wordpress.org/reference/functions/prepend_attachment/) from it |
-| [`widgets_init`](https://developer.wordpress.org/reference/hooks/widgets_init/) | action | [metadata.php#L125](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L134) | Registers both widgets with [`register_widget()`](https://developer.wordpress.org/reference/functions/register_widget/) ([registerWidgets](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L922)) |
-| [`widget_types_to_hide_from_legacy_widget_block`](https://developer.wordpress.org/reference/hooks/widget_types_to_hide_from_legacy_widget_block/) | filter | [metadata.php#L939](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L929) | Hides `xmpdisplaywidget` and `exifdisplaywidget` from the Legacy Widget block |
-| [`widget_title`](https://developer.wordpress.org/reference/hooks/widget_title/) | filter (applied) | [XmpDisplayWidget.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/XmpDisplayWidget.php#L54), [ExifDisplayWidget.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/ExifDisplayWidget.php#L63) | Core's filter, applied to each widget's title |
-| [`search_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageSearch.php#L48](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L48) | Image Search template; see [[Image Search]] |
+| [`taxonomy_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageTemplates.php#L46](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L46) | Adds `taxonomy-attachment` before `taxonomy` on archives of attachment-only taxonomies ([addTaxonomyAttachment](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L61)) |
+| [`the_content`](https://developer.wordpress.org/reference/hooks/the_content/) | filter (removed) | [ImageTemplates.php#L489](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L489) | The Attachment Image block removes [`prepend_attachment()`](https://developer.wordpress.org/reference/functions/prepend_attachment/) from it |
+| [`widgets_init`](https://developer.wordpress.org/reference/hooks/widgets_init/) | action | [metadata.php#L134](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L134) | Registers both widgets with [`register_widget()`](https://developer.wordpress.org/reference/functions/register_widget/) ([registerWidgets](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L922)) |
+| [`widget_types_to_hide_from_legacy_widget_block`](https://developer.wordpress.org/reference/hooks/widget_types_to_hide_from_legacy_widget_block/) | filter | [metadata.php#L929](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L929) | Hides `xmpdisplaywidget` and `exifdisplaywidget` from the Legacy Widget block |
+| [`widget_title`](https://developer.wordpress.org/reference/hooks/widget_title/) | filter (applied) | [XmpDisplayWidget.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/XmpDisplayWidget.php#L54), [ExifDisplayWidget.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/ExifDisplayWidget.php#L63) | Core's filter, applied to each widget's title |
+| [`search_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageSearch.php#L60](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L60) | Image Search template. See [[Image Search]]. |
 
 ### Templates
 
-- [registerTemplates](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L112) registers `photopress//taxonomy-attachment` and `photopress//attachment` from [templates/taxonomy-attachment.html](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/templates/taxonomy-attachment.html) and [templates/attachment.html](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/templates/attachment.html). It runs on `init` and only when `register_block_template()` exists ([ImageTemplates.php#L49](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L49)).
-- [enabledTemplates](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L97) reads `taxonomy_pages` and `attachment_pages` from the `photopress_core_search` option.
-- An attachment-only taxonomy is one whose `object_type` is exactly `[ 'attachment' ]` ([areImageTaxonomies](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L2144)).
+- [registerTemplates](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L112) registers `photopress//taxonomy-attachment` and `photopress//attachment` from [templates/taxonomy-attachment.html](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/templates/taxonomy-attachment.html) and [templates/attachment.html](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/templates/attachment.html). It runs on `init` and only when `register_block_template()` exists ([ImageTemplates.php#L49](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L49)).
+- [enabledTemplates](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L97) reads `taxonomy_pages` and `attachment_pages` from the `photopress_core_search` option.
+- An attachment-only taxonomy is one whose `object_type` is exactly `[ 'attachment' ]` ([areImageTaxonomies](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L2144)).
 
 ### Blocks
 
 | Block | Name | Registered | Rendered by |
 |---|---|---|---|
-| Attachment Image | `photopress/attachment-image` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/blocks/attachment-image/block.json), [ImageTemplates.php#L42](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L42) | [renderAttachmentImage](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/gallery/ImageTemplates.php#L481) |
-| Image Metadata | `photopress/image-taxonomies` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/blocks/image-taxonomies/block.json), [metadata.php#L133](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/metadata.php#L142) | [ImageTaxonomies::renderBlock](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/ImageTaxonomies.php#L238) |
-| Search Summary | `photopress/search-summary` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/blocks/search-summary/block.json), [ImageSearch.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L54) | [renderSummary](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L360) |
-| Search Posts | `photopress/search-posts` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/blocks/search-posts/block.json), [ImageSearch.php#L51](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L51) | [renderPosts](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L282) |
+| Attachment Image | `photopress/attachment-image` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/blocks/attachment-image/block.json), [ImageTemplates.php#L42](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L42) | [renderAttachmentImage](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L481) |
+| Image Metadata | `photopress/image-taxonomies` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/blocks/image-taxonomies/block.json), [metadata.php#L142](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L142) | [ImageTaxonomies::renderBlock](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/ImageTaxonomies.php#L238) |
+| Search Summary | `photopress/search-summary` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/blocks/search-summary/block.json), [ImageSearch.php#L66](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L66) | [renderSummary](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L377) |
+| Search Posts | `photopress/search-posts` | [block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/blocks/search-posts/block.json), [ImageSearch.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L63) | [renderPosts](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L299) |
 
 All four are dynamic blocks registered with [`register_block_type()`](https://developer.wordpress.org/reference/functions/register_block_type/) from `block.json`, and save only their attributes.
 
 - Attachment Image and Image Metadata take the post from the `postId` block context, and fall back to the queried object or [`get_the_ID()`](https://developer.wordpress.org/reference/functions/get_the_id/). Attachment Image uses [`wp_get_attachment_image()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_image/) and [`get_block_wrapper_attributes()`](https://developer.wordpress.org/reference/functions/get_block_wrapper_attributes/).
 - Image Metadata attributes: `taxonomies` (array of taxonomy names and `exif:<key>` rows), `linkTerms` (default `true`), `showLabels` (default `true`).
-- [renderRows](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/ImageTaxonomies.php#L159) reads terms with [`get_the_terms()`](https://developer.wordpress.org/reference/functions/get_the_terms/), links them with [`get_term_link()`](https://developer.wordpress.org/reference/functions/get_term_link/) when [`is_taxonomy_viewable()`](https://developer.wordpress.org/reference/functions/is_taxonomy_viewable/), and reads exposure details from `image_meta` in [`wp_get_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_metadata/). Formatting is in [formatExif](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/ImageTaxonomies.php#L46).
+- [renderRows](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/ImageTaxonomies.php#L159) reads terms with [`get_the_terms()`](https://developer.wordpress.org/reference/functions/get_the_terms/), links them with [`get_term_link()`](https://developer.wordpress.org/reference/functions/get_term_link/) when [`is_taxonomy_viewable()`](https://developer.wordpress.org/reference/functions/is_taxonomy_viewable/), and reads exposure details from `image_meta` in [`wp_get_attachment_metadata()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_metadata/). Formatting is in [formatExif](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/ImageTaxonomies.php#L46).
 - Markup: `div.display-taxonomy-terms-widget` holding one `div.container` per row, each with `div.label` and `div.terms`. The Exif widget adds the class `display-exif-widget`.
-- The editor's taxonomy list comes from `/wp/v2/taxonomies?type=attachment`, filtered by the `photopress_public` REST field PhotoPress adds to each taxonomy ([ImageTaxonomyRest.php#L80](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/metadata/ImageTaxonomyRest.php#L80)). The preview uses the core block renderer route.
-- Widget transforms: [fromWidget](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/blocks/image-taxonomies/transforms.js#L22) and [fromExifWidget](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/src/blocks/image-taxonomies/transforms.js#L41), from `core/legacy-widget`. The widgets register with `show_instance_in_rest` so the widgets editor has their settings.
+- The editor's taxonomy list comes from `/wp/v2/taxonomies?type=attachment`, filtered by the `photopress_public` REST field PhotoPress adds to each taxonomy ([ImageTaxonomyRest.php#L80](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/ImageTaxonomyRest.php#L80)). The preview uses the core block renderer route.
+- Widget transforms: [fromWidget](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/blocks/image-taxonomies/transforms.js#L22) and [fromExifWidget](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/blocks/image-taxonomies/transforms.js#L41), from `core/legacy-widget`. The widgets register with `show_instance_in_rest` so the widgets editor has their settings.
 
 ### Data stored
 

@@ -6,11 +6,11 @@ Adds images to the site's front-end search results. Images match on their title,
 
 - WordPress 6.6 or later.
 - The **Image Search** template needs a block theme and WordPress 6.7 or later ([`register_block_template()`](https://developer.wordpress.org/reference/functions/register_block_template/)). Classic themes show images in their own search results template.
-- Optional: Relevanssi (free or Premium). With Relevanssi active, searches run against its index and PhotoPress keeps images in that index.
+- Optional: [Relevanssi](https://wordpress.org/plugins/relevanssi/) (free or Premium). With Relevanssi active, searches run against its index and PhotoPress keeps images in that index.
 
 ## Settings
 
-![The Images in search results card](images/settings-pages-and-search-images-in-search-results.png)
+![The Images in search results card](images/settings-pages-and-search-images-in-search-results.png)\
 *Images in search results, with Posts and pages too.*
 
 | Control | What it does | Default |
@@ -19,14 +19,14 @@ Adds images to the site's front-end search results. Images match on their title,
 | **Posts and pages too** | With images in search results, searches also find posts, pages and other searchable post types. Off, a search finds images alone. | On |
 | **Re-index all images** (Page cache and search index card) | Starts a background job that adds every image to Relevanssi's index. Shown while Relevanssi is active. Can be started only while **Images in search results** is on. | — |
 
-![The Page cache and search index card](images/settings-pages-and-search-page-cache-and-search-index.png)
+![The Page cache and search index card](images/settings-pages-and-search-page-cache-and-search-index.png)\
 *The Relevanssi status and Re-index all images.*
 
 The Relevanssi row shows **Active**, **Disabled** or **Not installed**.
 
 ### Image Search template
 
-![Image Search results](images/wporg-screenshot-19.png)
+![Image Search results](images/wporg-screenshot-19.png)\
 *Search results with the Image Search template.*
 
 The template is registered while **Images in search results** is on. It contains, in order:
@@ -40,7 +40,7 @@ To change it, edit **Image Search** in the Site Editor. A theme template named `
 
 **Search Summary** (`photopress/search-summary`). It renders only on search results.
 
-![Search Summary settings](images/editor-search-summary-panel.png)
+![Search Summary settings](images/editor-search-summary-panel.png)\
 *The Search Summary block's settings.*
 
 | Control | What it does | Default |
@@ -53,7 +53,7 @@ The search terms are shown as the page's `h1`.
 
 **Search Posts** (`photopress/search-posts`). It renders only on an image search.
 
-![Search Posts settings](images/editor-search-blocks-panels.png)
+![Search Posts settings](images/editor-search-blocks-panels.png)\
 *The Search Posts block's settings.*
 
 | Control | What it does | Default |
@@ -99,12 +99,18 @@ PhotoPress adds no SQL. Relevanssi runs the search from its index.
 
 | What PhotoPress gives Relevanssi | When |
 |---|---|
-| `attachment` among the post types it indexes | **Images in search results** on |
-| Every public image taxonomy among the taxonomies it indexes | Always, with the site's own choices kept |
+| Media (`attachment`) ticked among the post types it indexes | **Images in search results** on |
+| The public image taxonomies ticked among the taxonomies it indexes | **Images in search results** on |
+| **Index image files** on | **Images in search results** on |
 | Alt text (`_wp_attachment_image_alt`) among an image's custom fields | Always |
 | Results with non-image attachments removed | On an image search |
 
-Relevanssi's settings screen shows the added post type and taxonomies, since PhotoPress filters the stored options as they are read.
+**Relevanssi's settings.** PhotoPress saves the first three in Relevanssi's own settings, as ticking them on its **Indexing** tab would ([syncRelevanssi()](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L411)). They show there and can be changed there.
+
+- Turning **Images in search results** on ticks each one that is not already ticked. PhotoPress records which ones it ticked.
+- Turning it off unticks only those. Media, taxonomies and image files the site ticked itself stay.
+- A taxonomy PhotoPress ticked that is removed or made admin only is unticked.
+- PhotoPress checks again when the search settings are saved, and on admin pages when **Images in search results** or the public image taxonomies changed since the last check (Relevanssi activated later included). A change made on Relevanssi's settings page stands until one of those changes.
 
 Keeping the index current:
 
@@ -127,39 +133,39 @@ Both jobs are paced:
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`pre_get_posts`](https://developer.wordpress.org/reference/hooks/pre_get_posts/) | action | [ImageSearch.php#L46](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L46) | Sets `post_type`, `post_status` and the `photopress_public_images` and `photopress_image_search` query vars on the main search ([`searchImages()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L157)). |
-| [`posts_search`](https://developer.wordpress.org/reference/hooks/posts_search/) | filter | [ImageSearch.php#L47](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L47) | Replaces the search SQL when Relevanssi is not active ([`searchSql()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L187)). |
-| [`search_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageSearch.php#L48](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L48) | Puts `search-images` before `search` in a block theme ([`addTemplate()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L262)). |
-| [`wp_query_search_exclusion_prefix`](https://developer.wordpress.org/reference/hooks/wp_query_search_exclusion_prefix/) | filter (applied) | [ImageSearch.php#L205](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L205) | Reads the exclusion prefix as WordPress does. |
-| [`add_option_photopress_core_search`](https://developer.wordpress.org/reference/hooks/add_option_option/), [`update_option_photopress_core_search`](https://developer.wordpress.org/reference/hooks/update_option_option/) | action | [ImageSearch.php#L91](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L91) | With Relevanssi active, starts `search.index` when images are turned on ([`maybeIndex()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L103)). |
-| [`added_term_relationship`](https://developer.wordpress.org/reference/hooks/added_term_relationship/), [`deleted_term_relationships`](https://developer.wordpress.org/reference/hooks/deleted_term_relationships/) | action | [TermChanges.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L55) | An image joined or left a term ([`imageTermsChanged()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L80)). |
-| [`edit_terms`](https://developer.wordpress.org/reference/hooks/edit_terms/), [`edited_term`](https://developer.wordpress.org/reference/hooks/edited_term/) | action | [TermChanges.php#L56](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L57) | A term renamed or given a new slug ([`termEdited()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L115)). |
-| [`pre_delete_term`](https://developer.wordpress.org/reference/hooks/pre_delete_term/), [`delete_term`](https://developer.wordpress.org/reference/hooks/delete_term/) | action | [TermChanges.php#L58](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L59) | A term deleted, with its images ([`termDeleted()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L145)). |
-| [`shutdown`](https://developer.wordpress.org/reference/hooks/shutdown/) | action | [ImageSearch.php#L489](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L489) | Indexes the request's changed images and posts ([`indexChanged()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L496)). |
+| [`pre_get_posts`](https://developer.wordpress.org/reference/hooks/pre_get_posts/) | action | [ImageSearch.php#L58](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L58) | Sets `post_type`, `post_status` and the `photopress_public_images` and `photopress_image_search` query vars on the main search ([`searchImages()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L174)). |
+| [`posts_search`](https://developer.wordpress.org/reference/hooks/posts_search/) | filter | [ImageSearch.php#L59](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L59) | Replaces the search SQL when Relevanssi is not active ([`searchSql()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L204)). |
+| [`search_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageSearch.php#L60](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L60) | Puts `search-images` before `search` in a block theme ([`addTemplate()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L279)). |
+| [`wp_query_search_exclusion_prefix`](https://developer.wordpress.org/reference/hooks/wp_query_search_exclusion_prefix/) | filter (applied) | [ImageSearch.php#L222](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L222) | Reads the exclusion prefix as WordPress does. |
+| [`add_option_photopress_core_search`](https://developer.wordpress.org/reference/hooks/add_option_option/), [`update_option_photopress_core_search`](https://developer.wordpress.org/reference/hooks/update_option_option/) | action | [ImageSearch.php#L105](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L105) | With Relevanssi active, syncs Relevanssi's settings (priority 5), then starts `search.index` when images are turned on ([`maybeIndex()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L120)). |
+| [`admin_init`](https://developer.wordpress.org/reference/hooks/admin_init/) | action | [ImageSearch.php#L109](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L109) | With Relevanssi active, syncs its settings when **Images in search results** or the public image taxonomies changed since the last sync. |
+| [`added_term_relationship`](https://developer.wordpress.org/reference/hooks/added_term_relationship/), [`deleted_term_relationships`](https://developer.wordpress.org/reference/hooks/deleted_term_relationships/) | action | [TermChanges.php#L55](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L55) | An image joined or left a term ([`imageTermsChanged()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L80)). |
+| [`edit_terms`](https://developer.wordpress.org/reference/hooks/edit_terms/), [`edited_term`](https://developer.wordpress.org/reference/hooks/edited_term/) | action | [TermChanges.php#L57](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L57) | A term renamed or given a new slug ([`termEdited()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L115)). |
+| [`pre_delete_term`](https://developer.wordpress.org/reference/hooks/pre_delete_term/), [`delete_term`](https://developer.wordpress.org/reference/hooks/delete_term/) | action | [TermChanges.php#L59](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L59) | A term deleted, with its images ([`termDeleted()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L145)). |
+| [`shutdown`](https://developer.wordpress.org/reference/hooks/shutdown/) | action | [ImageSearch.php#L559](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L559) | Indexes the request's changed images and posts ([`indexChanged()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L566)). |
 
 Blocks and template:
 
-- `photopress/search-summary` and `photopress/search-posts` are server-rendered with [`register_block_type()`](https://developer.wordpress.org/reference/functions/register_block_type/) ([L51](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L51)). Their render callbacks are [`renderSummary()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L360) and [`renderPosts()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L282).
-- Block metadata: [search-summary/block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/blocks/search-summary/block.json), [search-posts/block.json](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/blocks/search-posts/block.json).
-- The template `photopress//search-images` is [templates/search-images.html](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/templates/search-images.html), registered at [L58](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L58).
-- Posts and pages are the post types with `exclude_from_search` false, minus `attachment` ([`postTypes()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L147)).
+- `photopress/search-summary` and `photopress/search-posts` are server-rendered with [`register_block_type()`](https://developer.wordpress.org/reference/functions/register_block_type/) ([L63](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L63)). Their render callbacks are [`renderSummary()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L377) and [`renderPosts()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L299).
+- Block metadata: [search-summary/block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/blocks/search-summary/block.json), [search-posts/block.json](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/blocks/search-posts/block.json).
+- The template `photopress//search-images` is [templates/search-images.html](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/templates/search-images.html), registered at [L70](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L70).
+- Posts and pages are the post types with `exclude_from_search` false, minus `attachment` ([`postTypes()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L164)).
 
-Data stored: the `images_in_search` and `posts_in_search` keys of the `photopress_core_search` option, and `photopress_search_term_changes` (terms and images waiting for a running `search.terms` job). Job records are kept by PhotoPress's job runner.
+Data stored: the `images_in_search` and `posts_in_search` keys of the `photopress_core_search` option, `photopress_search_relevanssi_added` (what PhotoPress ticked in Relevanssi's settings), `photopress_search_relevanssi_synced` (what they were last synced for, autoloaded), and `photopress_search_term_changes` (terms and images waiting for a running `search.terms` job). Job records are kept by PhotoPress's job runner.
 
 ## Third-party integrations
 
 ### Relevanssi
 
-[`Relevanssi`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L20) is the only class that names Relevanssi's functions, filters and options. It uses documented functions and filters. Relevanssi has no filter for the post types and taxonomies it indexes, so PhotoPress filters those two stored options where WordPress reads them.
+[`Relevanssi`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L21) is the only class that names Relevanssi's functions, filters and options. It uses documented functions and filters. Relevanssi has no filter for the post types and taxonomies it indexes, or for image files, so PhotoPress saves those settings as Relevanssi's Indexing tab saves them.
 
 | Hook / function | Type | Code | Purpose |
 |---|---|---|---|
-| `relevanssi_do_query()` | function | [Relevanssi.php#L41](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L41) | Runs the Search Posts block's query. Its existence marks Relevanssi as active. |
-| `relevanssi_index_doc()`, `relevanssi_get_custom_fields()` | function | [Relevanssi.php#L35](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L35) | Indexes one image or post again. |
-| `option_relevanssi_index_post_types`, `default_option_relevanssi_index_post_types` ([`option_{$option}`](https://developer.wordpress.org/reference/hooks/option_option/), [`default_option_{$option}`](https://developer.wordpress.org/reference/hooks/default_option_option/)) | filter | [Relevanssi.php#L57](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L57) | Adds `attachment` while images are in search results ([`indexedPostTypes()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L402)). |
-| `option_relevanssi_index_taxonomies_list`, `default_option_relevanssi_index_taxonomies_list` | filter | [Relevanssi.php#L58](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L58) | Adds the public image taxonomies ([`indexedTaxonomies()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L393)). |
-| `relevanssi_index_custom_fields` | filter | [Relevanssi.php#L70](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L70) | Adds `_wp_attachment_image_alt` for attachments ([`indexedFields()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L412)). |
-| `relevanssi_hits_filter` | filter | [Relevanssi.php#L81](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/Relevanssi.php#L81) | On an image search, drops attachments that are not images ([`onlyImages()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSearch.php#L428)). |
+| `relevanssi_do_query()` | function | [Relevanssi.php#L50](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L50) | Runs the Search Posts block's query. Its existence marks Relevanssi as active. |
+| `relevanssi_index_doc()`, `relevanssi_get_custom_fields()` | function | [Relevanssi.php#L44](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L44) | Indexes one image or post again. |
+| `relevanssi_index_post_types`, `relevanssi_index_taxonomies_list`, `relevanssi_index_image_files` | option | [Relevanssi.php#L60](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L60), [L76](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L76) | Read with [`get_option()`](https://developer.wordpress.org/reference/functions/get_option/) and saved with [`update_option()`](https://developer.wordpress.org/reference/functions/update_option/), each only when it changes, with Relevanssi's autoloading ([`indexing()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L60), [`setIndexing()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L76)). |
+| `relevanssi_index_custom_fields` | filter | [Relevanssi.php#L101](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L101) | Adds `_wp_attachment_image_alt` for attachments ([`indexedFields()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L482)). |
+| `relevanssi_hits_filter` | filter | [Relevanssi.php#L112](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/Relevanssi.php#L112) | On an image search, drops attachments that are not images ([`onlyImages()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSearch.php#L498)). |
 
 Without Relevanssi, or with it deactivated:
 
@@ -172,9 +178,9 @@ Without Relevanssi, or with it deactivated:
 
 | Hook | Type | Arguments | When | Code |
 |---|---|---|---|---|
-| `photopress_image_terms_changed` | action | `int $id`, `array $context`: `archives` (term archive addresses, before and after a rename), `job` (true from `search.terms`) | An image joined or left a term of a public image taxonomy, or one of its terms was renamed or deleted (25 images or fewer, or from the job). | [TermChanges.php#L101](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L101) |
-| `photopress_term_images_changed` | action | `array $images`: `terms` (term_taxonomy_ids) or `images` (IDs) | A term with more than 25 images was renamed or deleted. | [TermChanges.php#L174](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L177) |
-| `photopress_term_images_job` | filter | `bool $needed` | Return true to have `search.terms` fire `photopress_image_terms_changed` for each of those images. PhotoPress returns true while Relevanssi indexes images. | [TermChanges.php#L176](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/TermChanges.php#L179) |
+| `photopress_image_terms_changed` | action | `int $id`, `array $context`: `archives` (term archive addresses, before and after a rename), `job` (true from `search.terms`) | An image joined or left a term of a public image taxonomy, or one of its terms was renamed or deleted (25 images or fewer, or from the job). | [TermChanges.php#L101](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L101) |
+| `photopress_term_images_changed` | action | `array $images`: `terms` (term_taxonomy_ids) or `images` (IDs) | A term with more than 25 images was renamed or deleted. | [TermChanges.php#L177](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L177) |
+| `photopress_term_images_job` | filter | `bool $needed` | Return true to have `search.terms` fire `photopress_image_terms_changed` for each of those images. PhotoPress returns true while Relevanssi indexes images. | [TermChanges.php#L179](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/TermChanges.php#L179) |
 
 PhotoPress's term-change handling does nothing while neither action has a listener.
 
@@ -185,6 +191,8 @@ PhotoPress's term-change handling does nothing while neither action has a listen
 - Only terms of public image taxonomies are matched. Private taxonomies and WordPress's categories and tags are not.
 - The Image Search template is not registered on WordPress 6.6.
 - **Re-index all images** cannot be started while **Images in search results** is off.
+- PhotoPress changes Relevanssi's indexing settings only while Relevanssi is active. A change to **Images in search results** made while it is inactive is applied on the first admin page after it is activated.
+- A taxonomy PhotoPress ticks after images were turned on, such as a new one, reaches images already in the index only when they are indexed again (**Re-index all images**, or Relevanssi's **Build the index**).
 
 ## Related
 

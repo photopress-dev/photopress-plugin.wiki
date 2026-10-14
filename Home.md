@@ -2,7 +2,7 @@
 
 PhotoPress adds gallery layouts, slideshows, image metadata, image taxonomies and image search to WordPress. This wiki documents each feature: its settings, how it works, the WordPress and third-party hooks it uses, and its limits.
 
-The pages describe PhotoPress 1.10.0. Code links point to commit [`93f2056`](https://github.com/photopress-dev/photopress-plugin/tree/93f2056).
+The pages describe PhotoPress 1.10.0. Code links point to commit [`3f35856`](https://github.com/photopress-dev/photopress-plugin/tree/3f35856).
 
 ## Requirements
 
@@ -25,7 +25,7 @@ All settings are in **PhotoPress › Settings**, on six tabs: Gallery, Slideshow
 - [[Gallery Slideshow Block]]: a slideshow of a gallery on the same page.
 - [[Taxonomy Gallery]]: a gallery of the images in a taxonomy term.
 - [[Child Pages Gallery]]: a gallery of the pages under a page.
-- [[Gallery Images Added and Removed]]: uploads added to a gallery; deleted images removed.
+- [[Gallery Images Added and Removed]]: uploads added to a gallery, and deleted images removed from galleries.
 - [[Image Templates and Blocks]]: block templates for image archives, image pages and search.
 
 ### Metadata

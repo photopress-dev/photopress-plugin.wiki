@@ -1,6 +1,6 @@
 # Sitemaps
 
-PhotoPress adds the pages of images and image taxonomy terms to the site's XML sitemap, whether WordPress, Jetpack or Yoast SEO builds it. The **Sitemap** card on **PhotoPress › Settings › Pages & Search** shows which sitemap is in use.
+PhotoPress adds the pages of images and image taxonomy terms to the site's XML sitemap, whether WordPress, [Jetpack](https://wordpress.org/plugins/jetpack/) or [Yoast SEO](https://wordpress.org/plugins/wordpress-seo/) builds it. The **Sitemap** card on **PhotoPress › Settings › Pages & Search** shows which sitemap is in use.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ PhotoPress's sitemap entries have no switches of their own. They follow the two 
 | **Attachment pages** | On: images' own pages are listed. Off: they are not, since their addresses lead to the files. | WordPress's own setting |
 | **Image taxonomy pages** | On: term archive pages are listed. Off: they are not. | On |
 
-![The Sitemap card](images/settings-pages-and-search-sitemap.png)
+![The Sitemap card](images/settings-pages-and-search-sitemap.png)\
 *The Sitemap card, on a site that discourages search engines.*
 
 The card shows one of these statuses:
@@ -46,7 +46,7 @@ PhotoPress lists the following, through whichever sitemap is in use:
 | Listed | When |
 |---|---|
 | Image pages, as an `attachment` sitemap | Attachment pages on. WordPress leaves attachments out of its sitemap by default. PhotoPress adds them back, limited to public images. |
-| Term archive pages | Image taxonomy pages on. WordPress lists them itself; with the switch off, the taxonomies are not viewable and WordPress leaves them out. |
+| Term archive pages | Image taxonomy pages on. WordPress lists them itself. With the switch off, the taxonomies are not viewable and WordPress leaves them out. |
 
 WordPress's sitemap has no image entries. It lists pages, not image files.
 
@@ -76,10 +76,10 @@ The PhotoPress sitemap is split into `photopress-image-sitemap.xml`, `photopress
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`wp_sitemaps_post_types`](https://developer.wordpress.org/reference/hooks/wp_sitemaps_post_types/) | filter | [CoreSitemap.php#L22](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/CoreSitemap.php#L22) | Adds the `attachment` post type while attachment pages are on ([`postTypes()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/CoreSitemap.php#L27)). |
-| [`wp_sitemaps_posts_query_args`](https://developer.wordpress.org/reference/hooks/wp_sitemaps_posts_query_args/) | filter | [CoreSitemap.php#L23](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/CoreSitemap.php#L23) | For `attachment`: `post_status` `inherit`, `post_mime_type` `image`, and the `photopress_public_images` query var ([`queryArgs()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/CoreSitemap.php#L39), [`ImageSitemap::imagesQuery()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSitemap.php#L61)). |
+| [`wp_sitemaps_post_types`](https://developer.wordpress.org/reference/hooks/wp_sitemaps_post_types/) | filter | [CoreSitemap.php#L22](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/CoreSitemap.php#L22) | Adds the `attachment` post type while attachment pages are on ([`postTypes()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/CoreSitemap.php#L27)). |
+| [`wp_sitemaps_posts_query_args`](https://developer.wordpress.org/reference/hooks/wp_sitemaps_posts_query_args/) | filter | [CoreSitemap.php#L23](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/CoreSitemap.php#L23) | For `attachment`: `post_status` `inherit`, `post_mime_type` `image`, and the `photopress_public_images` query var ([`queryArgs()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/CoreSitemap.php#L39), [`ImageSitemap::imagesQuery()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSitemap.php#L61)). |
 
-[`ImageSitemap`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSitemap.php#L28) decides what is listed for all three sitemaps. Each adapter calls it from its own hooks, and those hooks run only while that plugin builds its sitemap.
+[`ImageSitemap`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSitemap.php#L28) decides what is listed for all three sitemaps. Each adapter calls it from its own hooks, and those hooks run only while that plugin builds its sitemap.
 
 Core functions relied on: [`wp_sitemaps_get_server()`](https://developer.wordpress.org/reference/functions/wp_sitemaps_get_server/) and `WP_Sitemaps::sitemaps_enabled()`, [`get_sitemap_url()`](https://developer.wordpress.org/reference/functions/get_sitemap_url/), [`is_taxonomy_viewable()`](https://developer.wordpress.org/reference/functions/is_taxonomy_viewable/), [`get_term_link()`](https://developer.wordpress.org/reference/functions/get_term_link/), [`wp_get_object_terms()`](https://developer.wordpress.org/reference/functions/wp_get_object_terms/).
 
@@ -87,9 +87,9 @@ Data stored:
 
 | Option | Content |
 |---|---|
-| `photopress_sitemap_seen` | When Jetpack's and Yoast SEO's sitemaps were last built with PhotoPress's hooks: `[ 'jetpack' => timestamp, 'yoast' => timestamp ]`. Written at most once a day per sitemap; not autoloaded ([`seen()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSitemap.php#L270)). |
+| `photopress_sitemap_seen` | When Jetpack's and Yoast SEO's sitemaps were last built with PhotoPress's hooks: `[ 'jetpack' => timestamp, 'yoast' => timestamp ]`. Written at most once a day per sitemap. Not autoloaded ([`seen()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSitemap.php#L270)). |
 
-The card's status comes from [`ImageSitemap::inUse()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSitemap.php#L290). The page receives it as `window.photopressSitemap` ([search.php#L121](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/search.php#L121)).
+The card's status comes from [`ImageSitemap::inUse()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSitemap.php#L290). The page receives it as `window.photopressSitemap` ([search.php#L121](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/search.php#L121)).
 
 ## Third-party integrations
 
@@ -99,26 +99,26 @@ PhotoPress uses only documented public hooks and interfaces of Jetpack and Yoast
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| `jetpack_page_sitemap_other_urls` | filter | [JetpackSitemap.php#L28](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/JetpackSitemap.php#L28) | Appends term archive addresses. Also records that Jetpack's sitemap was built ([`otherUrls()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/JetpackSitemap.php#L34)). |
-| `jetpack_sitemap_image_skip_post` | filter | [JetpackSitemap.php#L29](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/JetpackSitemap.php#L29) | While attachment pages are off, skips an unattached image without a term archive ([`skipImage()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/JetpackSitemap.php#L46)). |
-| `jetpack_sitemap_image_sitemap_item` | filter | [JetpackSitemap.php#L30](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/JetpackSitemap.php#L30) | Sets `url.loc` to the image's own page (attachment pages on), or to an unattached image's first term archive (off) ([`imageItem()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/JetpackSitemap.php#L58)). |
+| `jetpack_page_sitemap_other_urls` | filter | [JetpackSitemap.php#L28](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/JetpackSitemap.php#L28) | Appends term archive addresses. Also records that Jetpack's sitemap was built ([`otherUrls()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/JetpackSitemap.php#L34)). |
+| `jetpack_sitemap_image_skip_post` | filter | [JetpackSitemap.php#L29](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/JetpackSitemap.php#L29) | While attachment pages are off, skips an unattached image without a term archive ([`skipImage()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/JetpackSitemap.php#L46)). |
+| `jetpack_sitemap_image_sitemap_item` | filter | [JetpackSitemap.php#L30](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/JetpackSitemap.php#L30) | Sets `url.loc` to the image's own page (attachment pages on), or to an unattached image's first term archive (off) ([`imageItem()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/JetpackSitemap.php#L58)). |
 
 ### Yoast SEO
 
 | Hook / API | Type | Code | Purpose |
 |---|---|---|---|
-| `wpseo_sitemap_exclude_post_type` | filter | [YoastSitemap.php#L27](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L27) | Excludes `attachment` while attachment pages are off ([`excludePostType()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L34)). |
-| `wpseo_sitemap_exclude_taxonomy` | filter | [YoastSitemap.php#L28](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L28) | Excludes an image taxonomy that is not viewable ([`excludeTaxonomy()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L40)). |
-| `wpseo_sitemap_urlimages_term` | filter | [YoastSitemap.php#L29](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L29) | Adds a term archive's newest image files ([`termImages()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L46)). |
-| `wpseo_sitemaps_providers` | filter | [YoastSitemap.php#L30](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L30) | Adds [`YoastImagesSitemap`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastImagesSitemap.php#L14), when the `WPSEO_Sitemap_Provider` interface exists ([`providers()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastSitemap.php#L56)). |
-| `WPSEO_Sitemap_Provider` | interface | [YoastImagesSitemap.php#L14](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastImagesSitemap.php#L14) | The `photopress-image` sitemap of unattached images: [`get_index_links()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastImagesSitemap.php#L27) also records that Yoast SEO's sitemap was built; [`get_sitemap_links()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastImagesSitemap.php#L46) gives each image's page, modified date and file. |
-| `WPSEO_Post_Type::is_post_type_accessible()`, `is_post_type_indexable()` | functions | [YoastImagesSitemap.php#L69](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastImagesSitemap.php#L69) | With `wpseo_sitemap_exclude_post_type`, Yoast SEO's own test of whether it lists media pages ([`listed()`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/YoastImagesSitemap.php#L69)). |
+| `wpseo_sitemap_exclude_post_type` | filter | [YoastSitemap.php#L27](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L27) | Excludes `attachment` while attachment pages are off ([`excludePostType()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L34)). |
+| `wpseo_sitemap_exclude_taxonomy` | filter | [YoastSitemap.php#L28](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L28) | Excludes an image taxonomy that is not viewable ([`excludeTaxonomy()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L40)). |
+| `wpseo_sitemap_urlimages_term` | filter | [YoastSitemap.php#L29](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L29) | Adds a term archive's newest image files ([`termImages()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L46)). |
+| `wpseo_sitemaps_providers` | filter | [YoastSitemap.php#L30](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L30) | Adds [`YoastImagesSitemap`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastImagesSitemap.php#L14), when the `WPSEO_Sitemap_Provider` interface exists ([`providers()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastSitemap.php#L56)). |
+| `WPSEO_Sitemap_Provider` | interface | [YoastImagesSitemap.php#L14](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastImagesSitemap.php#L14) | The `photopress-image` sitemap of unattached images: [`get_index_links()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastImagesSitemap.php#L27) also records that Yoast SEO's sitemap was built. [`get_sitemap_links()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastImagesSitemap.php#L46) gives each image's page, modified date and file. |
+| `WPSEO_Post_Type::is_post_type_accessible()`, `is_post_type_indexable()` | functions | [YoastImagesSitemap.php#L69](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastImagesSitemap.php#L69) | With `wpseo_sitemap_exclude_post_type`, Yoast SEO's own test of whether it lists media pages ([`listed()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/YoastImagesSitemap.php#L69)). |
 
-The Yoast SEO hooks are added in the search module's constructor ([search.php#L74](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/search.php#L74)), since Yoast SEO collects its sitemap providers at `after_setup_theme`, before `init`. `YoastImagesSitemap` is loaded only when Yoast SEO asks for its providers.
+The Yoast SEO hooks are added in the search module's constructor ([search.php#L74](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/search.php#L74)), since Yoast SEO collects its sitemap providers at `after_setup_theme`, before `init`. `YoastImagesSitemap` is loaded only when Yoast SEO asks for its providers.
 
 ## Limits, quirks and known issues
 
-- **Term images are capped.** Each term archive lists its 10 newest images ([`TERM_IMAGES`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSitemap.php#L40)). They are drawn from the newest 2,000 public images of the taxonomy ([`TERM_SCAN`](https://github.com/photopress-dev/photopress-plugin/blob/93f2056/modules/search/ImageSitemap.php#L46)). A term whose images are all older has no images listed.
+- **Term images are capped.** Each term archive lists its 10 newest images ([`TERM_IMAGES`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSitemap.php#L40)). They are drawn from the newest 2,000 public images of the taxonomy ([`TERM_SCAN`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/search/ImageSitemap.php#L46)). A term whose images are all older has no images listed.
 - A term is listed when WordPress's count of its images is above zero. That count includes images attached to unpublished posts, so a term whose images are all non-public is still listed.
 - Jetpack builds its sitemap in the background and stores it. PhotoPress's changes appear in it after Jetpack's next build.
 - The card shows Jetpack or Yoast SEO only after it has built a sitemap with PhotoPress active. The status lapses 30 days after the last build.
