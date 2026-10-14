@@ -47,7 +47,7 @@ The template is one line of text. Each field shows as a pill with its name and a
 2. Click **Insert field** and choose a field. It goes in at the caret.
 3. Read the line under the field: **For example: "…"** shows what a photo with every field gets.
 
-A field typed in square brackets, such as `[dc:rights]`, becomes a pill when you leave the field. Pasted text is pasted as plain text. Enter does nothing. The template is saved as text with each field's tag in square brackets ([template-editor.js](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/shared/template-editor.js)).
+A field typed in square brackets, such as `[dc:rights]`, becomes a pill when you leave the field. Pasted text is pasted as plain text. Enter does nothing. The template is saved as text with each field's tag in square brackets ([template-editor.js](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/src/shared/template-editor.js)).
 
 **Insert field** offers these fields:
 
@@ -76,19 +76,19 @@ Any other XMP property can be typed in brackets. It shows as a pill named by its
 
 ### Filling a template
 
-Each `[tag]` is replaced by the file's value as plain text: markup is removed and a list is joined with commas ([metadata.php#L1578](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1578)). Then:
+Each `[tag]` is replaced by the file's value as plain text: markup is removed and a list is joined with commas ([metadata.php#L1578](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L1578)). Then:
 
 - A template with no field that has a value gives nothing.
 - Separators left by empty fields collapse to one: `.` `,` `;` `:` `|` `–` `—` `-`. `[photoshop:Headline]. [dc:title].` with only a title gives `Golden Hour.`, not `. Golden Hour.`.
 - Separators at the start are removed, and runs of spaces become one.
 
-**Keywords** (`photopress:stringOfKeywords`) is the file's `dc:subject` keywords, joined with commas, each once. A prefixed keyword gives the part after its first prefix separator: `person: Jane` gives `Jane`. The separators are the Prefix separators of Image Taxonomies, or `:` when that is empty ([XmpReader.php#L118](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/XmpReader.php#L118)).
+**Keywords** (`photopress:stringOfKeywords`) is the file's `dc:subject` keywords, joined with commas, each once. A prefixed keyword gives the part after its first prefix separator: `person: Jane` gives `Jane`. The separators are the Prefix separators of Image Taxonomies, or `:` when that is empty ([XmpReader.php#L118](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/XmpReader.php#L118)).
 
 **Camera** (`photopress:camera`) is the cleaned camera name the Cameras taxonomy uses. See [[Image Taxonomies]].
 
 ### Alt text
 
-PhotoPress takes the first of these that gives text ([metadata.php#L1534](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L1534)):
+PhotoPress takes the first of these that gives text ([metadata.php#L1534](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L1534)):
 
 1. The file's Alt Text (Accessibility), `Iptc4xmpCore:AltTextAccessibility`, when **Use the alt text written in the file** is checked.
 2. The Alt Text Template.
@@ -123,18 +123,18 @@ Alt text is written only when it differs from the stored value. A description is
 - Alt text, when the Alt Text switch is off. The Reprocess alt text job then changes nothing.
 - Descriptions, when the Description switch is off or the template is empty.
 - Alt text and descriptions, on a reprocess limited to image taxonomies.
-- The title and caption. WordPress sets them on upload from the file's IPTC or EXIF. PhotoPress fills a missing title from `dc:title` and a missing caption from `dc:description`, on upload and on a replace ([metadata.php#L845](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L845)).
+- The title and caption. WordPress sets them on upload from the file's IPTC or EXIF. PhotoPress fills a missing title from `dc:title` and a missing caption from `dc:description`, on upload and on a replace ([metadata.php#L845](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L845)).
 - Image blocks already in posts keep the alt text they were inserted with. PhotoPress's replace route updates them only with `sync_embedded`.
 
 ## WordPress integration
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L62](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L62) | Reads a new image's file: terms (while Image Taxonomies is on), then description, then alt text. |
-| `photopress_attachment_file_replaced` | action (PhotoPress) | [metadata.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L63) | The same for a replaced file, unless `reprocess_metadata` is false. |
-| `photopress_attachment_description` | filter (PhotoPress) | [metadata.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L54) | The description of a replaced file, from the template. When the description is off, the value given is kept. |
-| [`wp_read_image_metadata`](https://developer.wordpress.org/reference/hooks/wp_read_image_metadata/) | filter | [metadata.php#L46](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L46) | Reads the title and caption from XMP when IPTC and EXIF have none. Adds `camera` and `LightSource` to the image's metadata. |
-| [`init`](https://developer.wordpress.org/reference/hooks/init/) | action | [metadata.php#L49](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L49) | For settings saved before the Description switch existed: sets `description_enable` on where a template is set. |
+| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L62](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L62) | Reads a new image's file: terms (while Image Taxonomies is on), then description, then alt text. |
+| `photopress_attachment_file_replaced` | action (PhotoPress) | [metadata.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L63) | The same for a replaced file, unless `reprocess_metadata` is false. |
+| `photopress_attachment_description` | filter (PhotoPress) | [metadata.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L54) | The description of a replaced file, from the template. When the description is off, the value given is kept. |
+| [`wp_read_image_metadata`](https://developer.wordpress.org/reference/hooks/wp_read_image_metadata/) | filter | [metadata.php#L46](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L46) | Reads the title and caption from XMP when IPTC and EXIF have none. Adds `camera` and `LightSource` to the image's metadata. |
+| [`init`](https://developer.wordpress.org/reference/hooks/init/) | action | [metadata.php#L49](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L49) | For settings saved before the Description switch existed: sets `description_enable` on where a template is set. |
 
 Core functions relied on: [`update_post_meta()`](https://developer.wordpress.org/reference/functions/update_post_meta/) and [`delete_post_meta()`](https://developer.wordpress.org/reference/functions/delete_post_meta/) for `_wp_attachment_image_alt`, [`wp_update_post()`](https://developer.wordpress.org/reference/functions/wp_update_post/) for `post_content`, [`get_attached_file()`](https://developer.wordpress.org/reference/functions/get_attached_file/), [`wp_attachment_is_image()`](https://developer.wordpress.org/reference/functions/wp_attachment_is_image/) and [`wp_strip_all_tags()`](https://developer.wordpress.org/reference/functions/wp_strip_all_tags/).
 
@@ -154,10 +154,10 @@ The jobs start through `POST /photopress/v1/jobs` with `type` `metadata.alt_text
 
 | Hook | Type | Arguments | When | Code |
 |---|---|---|---|---|
-| `photopress_metadata_tag_name` | filter | `$name` | Runs on every template field lookup. Renames the field asked for. | [XmpReader.php#L167](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/XmpReader.php#L167) |
-| `photopress_metadata_tag_value` | filter | `$value`, `$name`, `$all_xmp` | Runs on every field lookup of a file with XMP. A non-empty return is used as the field's value. Use it to add fields of your own. | [XmpReader.php#L177](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/XmpReader.php#L177) |
-| `photopress_attachment_description` | filter | `$description` (null), `$id`, `$file` | When PhotoPress's replace route sets the text of an image given a new file. Return null to leave the description alone. | [MediaRest.php#L726](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/media/MediaRest.php#L726) |
-| `photopress_attachment_file_replaced` | action | `$id`, `$replacements`, `$rewritten`, `$options` | After an image is given a new file | [MediaRest.php#L388](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/media/MediaRest.php#L388) |
+| `photopress_metadata_tag_name` | filter | `$name` | Runs on every template field lookup. Renames the field asked for. | [XmpReader.php#L167](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/XmpReader.php#L167) |
+| `photopress_metadata_tag_value` | filter | `$value`, `$name`, `$all_xmp` | Runs on every field lookup of a file with XMP. A non-empty return is used as the field's value. Use it to add fields of your own. | [XmpReader.php#L177](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/XmpReader.php#L177) |
+| `photopress_attachment_description` | filter | `$description` (null), `$id`, `$file` | When PhotoPress's replace route sets the text of an image given a new file. Return null to leave the description alone. | [MediaRest.php#L726](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/media/MediaRest.php#L726) |
+| `photopress_attachment_file_replaced` | action | `$id`, `$replacements`, `$rewritten`, `$options` | After an image is given a new file | [MediaRest.php#L388](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/media/MediaRest.php#L388) |
 
 ## Limits, quirks and known issues
 

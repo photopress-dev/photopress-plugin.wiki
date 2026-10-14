@@ -34,7 +34,7 @@ The editor sets the source from where the block is. You do not choose it.
 | The `taxonomy-attachment` template (Image Archives), a `taxonomy-<image taxonomy>` or `taxonomy-<image taxonomy>-<term>` template, or the `search` or `search-images` template | `archive` | The images of the archive or search results page being viewed, with links to its other pages |
 | Anywhere else (a post, a page, another template) | `query` | The images the **Taxonomy**, **Term**, **Number of images** and **Order** settings select |
 
-A gallery moved from one kind of template to the other changes source with it ([sourceFor](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/variations/gallery-layouts.js#L99)).
+A gallery moved from one kind of template to the other changes source with it ([sourceFor](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/src/variations/gallery-layouts.js#L99)).
 
 ### Images panel
 
@@ -66,11 +66,11 @@ The inserter adds the gallery with the first layout turned on in the Gallery tab
 
 ### Public images only
 
-A Taxonomy Gallery shows only images WordPress counts as public: images not attached to a post, and images attached to a published post. An image attached to a draft, pending, private or scheduled post is left out ([onlyPublicImages](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L2169)). Image taxonomy archives and image search results apply the same rule.
+A Taxonomy Gallery shows only images WordPress counts as public: images not attached to a post, and images attached to a published post. An image attached to a draft, pending, private or scheduled post is left out ([onlyPublicImages](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L2169)). Image taxonomy archives and image search results apply the same rule.
 
 ### Random order
 
-With **Order** set to **In random order**, PhotoPress keeps the IDs of up to 5,000 matching images, the most recently added, for ten minutes. Each time the gallery renders, it shuffles those IDs and shows the first **Number of images** of them ([randomIds](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L341)).
+With **Order** set to **In random order**, PhotoPress keeps the IDs of up to 5,000 matching images, the most recently added, for ten minutes. Each time the gallery renders, it shuffles those IDs and shows the first **Number of images** of them ([randomIds](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L341)).
 
 ### Paging on archives
 
@@ -83,23 +83,23 @@ With the `archive` source, the gallery shows the images of the main query's curr
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`pre_render_block`](https://developer.wordpress.org/reference/hooks/pre_render_block/) | filter | [ImageTemplates.php#L41](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L41) | Renders a `core/gallery` with a `photopressSource` of `archive`, `query` or `children` in place of core ([renderSourcedGallery](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L158)) |
-| [`register_block_type_args`](https://developer.wordpress.org/reference/hooks/register_block_type_args/) | filter | [gallery.php#L72](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/gallery.php#L72) | Registers the `photopress*` attributes on `core/gallery` ([addGalleryAttributes](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/gallery.php#L191)) |
-| [`posts_where`](https://developer.wordpress.org/reference/hooks/posts_where/) | filter | [metadata.php#L137](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L137) | Limits queries with the `photopress_public_images` query var to public images |
-| [`pre_get_posts`](https://developer.wordpress.org/reference/hooks/pre_get_posts/) | action | [metadata.php#L166](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L166) | On an image taxonomy archive, makes the main query list public images ([makeImagesVisibleToTaxQueries](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/metadata.php#L2123)) |
+| [`pre_render_block`](https://developer.wordpress.org/reference/hooks/pre_render_block/) | filter | [ImageTemplates.php#L41](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L41) | Renders a `core/gallery` with a `photopressSource` of `archive`, `query` or `children` in place of core ([renderSourcedGallery](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L158)) |
+| [`register_block_type_args`](https://developer.wordpress.org/reference/hooks/register_block_type_args/) | filter | [gallery.php#L72](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/gallery.php#L72) | Registers the `photopress*` attributes on `core/gallery` ([addGalleryAttributes](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/gallery.php#L191)) |
+| [`posts_where`](https://developer.wordpress.org/reference/hooks/posts_where/) | filter | [metadata.php#L137](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L137) | Limits queries with the `photopress_public_images` query var to public images |
+| [`pre_get_posts`](https://developer.wordpress.org/reference/hooks/pre_get_posts/) | action | [metadata.php#L166](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L166) | On an image taxonomy archive, makes the main query list public images ([makeImagesVisibleToTaxQueries](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L2123)) |
 
 ### Rendering
 
-[renderSourcedGallery](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L158) returns early when another `pre_render_block` filter already rendered the block. Otherwise it builds the images, writes `core/gallery` block markup with an image block for each ([galleryMarkup](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L406)), and renders it with [`do_blocks()`](https://developer.wordpress.org/reference/functions/do_blocks/) and [`wp_filter_content_tags()`](https://developer.wordpress.org/reference/functions/wp_filter_content_tags/). The gallery keeps its own attributes (layout, slideshow, alignment, columns, crop, anchor, class) less the query attributes in [`QUERY_ATTRIBUTES`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L139). The core `render_block_core/gallery` filters then run as for a saved gallery.
+[renderSourcedGallery](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L158) returns early when another `pre_render_block` filter already rendered the block. Otherwise it builds the images, writes `core/gallery` block markup with an image block for each ([galleryMarkup](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L406)), and renders it with [`do_blocks()`](https://developer.wordpress.org/reference/functions/do_blocks/) and [`wp_filter_content_tags()`](https://developer.wordpress.org/reference/functions/wp_filter_content_tags/). The gallery keeps its own attributes (layout, slideshow, alignment, columns, crop, anchor, class) less the query attributes in [`QUERY_ATTRIBUTES`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L139). The core `render_block_core/gallery` filters then run as for a saved gallery.
 
-- `query`: [queryArgs](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L357) gives a `WP_Query` for `attachment`, status `inherit`, MIME type `image`, `fields => ids`, `no_found_rows`, with `photopress_public_images` set and a `tax_query` on `term_id`. It returns `null` for a taxonomy that fails [`ImageTaxonomies::isShownImageTaxonomy()`](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/metadata/ImageTaxonomies.php#L109).
+- `query`: [queryArgs](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L357) gives a `WP_Query` for `attachment`, status `inherit`, MIME type `image`, `fields => ids`, `no_found_rows`, with `photopress_public_images` set and a `tax_query` on `term_id`. It returns `null` for a taxonomy that fails [`ImageTaxonomies::isShownImageTaxonomy()`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/ImageTaxonomies.php#L109).
 - `archive`: the image posts of the global `$wp_query`. Paging uses [`paginate_links()`](https://developer.wordpress.org/reference/functions/paginate_links/) with the query's `max_num_pages` and the `paged` query var. The markup is `<nav class="photopress-archive-images__pages">`.
-- Captions: [imageItems](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/ImageTemplates.php#L292) uses [`wp_get_attachment_caption()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_caption/), or, with `photopressDetails`, a `figcaption.photopress-details` with `span.photopress-details__file` and `.photopress-details__title`. The gallery figure then has the class `photopress-has-details`.
+- Captions: [imageItems](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/ImageTemplates.php#L292) uses [`wp_get_attachment_caption()`](https://developer.wordpress.org/reference/functions/wp_get_attachment_caption/), or, with `photopressDetails`, a `figcaption.photopress-details` with `span.photopress-details__file` and `.photopress-details__title`. The gallery figure then has the class `photopress-has-details`.
 - The heading is `<h2 class="wp-block-heading photopress-gallery-heading">`.
 
 ### Block attributes
 
-Registered on `core/gallery` in PHP ([gallery.php#L197](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/modules/gallery/gallery.php#L197)) and in the editor ([gallery-layouts.js#L40](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/variations/gallery-layouts.js#L40)).
+Registered on `core/gallery` in PHP ([gallery.php#L197](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/gallery/gallery.php#L197)) and in the editor ([gallery-layouts.js#L40](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/src/variations/gallery-layouts.js#L40)).
 
 | Attribute | Type | Default | Meaning |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Registered on `core/gallery` in PHP ([gallery.php#L197](https://github.com/photo
 | `photopressHeading` | string | unset: "Images" | Heading text |
 | `photopressDetails` | boolean | false | File name and title under each image |
 
-The variation is registered in [gallery-layouts.js#L157](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/variations/gallery-layouts.js#L157) as `photopress-taxonomy-gallery`. Its editor UI is [TaxonomyGalleryEdit](https://github.com/photopress-dev/photopress-plugin/blob/3f35856/src/variations/gallery-layouts.js#L416). The **Term** picker reads terms through the REST API. PhotoPress's image taxonomy routes answer only users with the `edit_posts` capability.
+The variation is registered in [gallery-layouts.js#L157](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/src/variations/gallery-layouts.js#L157) as `photopress-taxonomy-gallery`. Its editor UI is [TaxonomyGalleryEdit](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/src/variations/gallery-layouts.js#L416). The **Term** picker reads terms through the REST API. PhotoPress's image taxonomy routes answer only users with the `edit_posts` capability.
 
 ### Data stored
 

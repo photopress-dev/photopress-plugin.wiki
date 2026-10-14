@@ -2,7 +2,7 @@
 
 PhotoPress adds gallery layouts, slideshows, image metadata, image taxonomies and image search to WordPress. This wiki documents each feature: its settings, how it works, the WordPress and third-party hooks it uses, and its limits.
 
-The pages describe PhotoPress 1.10.0. Code links point to commit [`3f35856`](https://github.com/photopress-dev/photopress-plugin/tree/3f35856).
+The pages describe PhotoPress 2.0.0. Code links point to commit [`b6499f6`](https://github.com/photopress-dev/photopress-plugin/tree/b6499f6).
 
 ## Requirements
 
