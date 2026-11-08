@@ -74,17 +74,42 @@ The search terms are shown as the page's `h1`.
 ![Image Filters on search results](images/search-image-filters.png)\
 *The Keywords menu open, with one camera filter applied.*
 
-- **Menus.** One per public image taxonomy, listing the terms of the images found, with how many of them have each, most first, then by name. The counts are over every image found, not just the page shown.
+- **Menus.** Each is an **Image Filter** block, for one image taxonomy (see below). A menu lists the terms of the images found, with how many of them have each, most first, then by name. The counts are over every image found, not just the page shown.
 - A menu lists only terms that would narrow the results. A term every image found already has is left out, and a taxonomy with no such terms has no menu.
 - A menu shows 20 terms, then up to 200 more under **More**.
 - **Applied filters.** Each shows above the menus with a × that takes it off, followed by **Clear all**.
 - Every filter narrows the results: terms are combined with AND, within a taxonomy and across taxonomies.
 - After 4 filters the menus are no longer offered. The applied filters can still be taken off.
 
+![Image Filters settings](images/editor-image-filters-panel.png)\
+*The Image Filters block's settings.*
+
 | Control | What it does | Default |
 |---|---|---|
-| **Taxonomies** | A checkbox per public image taxonomy. Unticked ones get no menu. | All ticked |
-| **Show counts** | Shows how many of the images found have each term. | On |
+| **Show counts** | Shows how many of the images found have each term, in every menu. | On |
+
+**Image Filter** (`photopress/image-filter`). One menu of Image Filters. Image Filters holds only Image Filter blocks, and an Image Filter goes only in Image Filters.
+
+![Image Filter blocks in the Site Editor](images/wporg-screenshot-20.png)\
+*Keywords moved first and named Subjects, in List View and on the page.*
+
+- Open a template whose Image Filters block has no Image Filter blocks, as the Image Search template has, and the editor fills it with one per public image taxonomy, in the taxonomies' order. Opening it is not an edit: there is nothing to save until you change something.
+- **Reorder** the menus with the block toolbar's arrows, by dragging, or in List View. The page shows them in that order.
+- **Remove** a menu by removing its block.
+- **Add** one with the + inside Image Filters. The inserter lists one per taxonomy, by the taxonomy's name.
+- Each can have its own text and background colors and font size.
+- In the editor, each shows its name, closed. Its terms come from the images a search finds, so the editor has none to list.
+- An Image Filters block with no Image Filter blocks shows a menu per public image taxonomy. To show no menus, remove the Image Filters block.
+
+![Image Filter settings](images/editor-image-filter-panel.png)\
+*An Image Filter block's settings.*
+
+| Control | What it does | Default |
+|---|---|---|
+| **Taxonomy** | The image taxonomy whose terms the menu lists. Taxonomies the block's other filters have are not offered. | The one it was inserted as |
+| **Label** | The menu's name. | The taxonomy's name |
+
+Before 2.5.0, Image Filters had a **Taxonomies** checkbox per taxonomy instead. A block saved with some unticked still leaves them out, and the editor fills it without them.
 
 A filter is the taxonomy's own query var with term slugs, joined with `+`: `?s=bridge&photos_people=ken-thompson+dennis-ritchie` finds the images of the bridge with both of them. WordPress turns these query vars into a taxonomy query on the search, with Relevanssi or without, so the block adds no query code. The links put the taxonomies in a fixed order, so one set of filters has one address.
 
