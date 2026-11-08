@@ -28,7 +28,7 @@ The Relevanssi row shows **Active**, **Disabled** or **Not installed**.
 ### Image Search template
 
 ![Image Search results](images/wporg-screenshot-19.png)\
-*Search results with the Image Search template.*
+*Search results with the Image Search template, with Image Filters.*
 
 The template is registered while **Images in search results** is on. It contains, in order:
 
