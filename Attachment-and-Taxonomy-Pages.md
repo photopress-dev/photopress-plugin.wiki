@@ -6,7 +6,7 @@ The **Pages & Search** tab under **PhotoPress › Settings** has two switches. *
 
 - WordPress 6.6 or later. The **Attachment pages** switch sets WordPress's own `wp_attachment_pages_enabled` option, added in WordPress 6.4.
 - PhotoPress's **Image Pages** and **Image Archives** templates need a block theme and WordPress 6.7 or later ([`register_block_template()`](https://developer.wordpress.org/reference/functions/register_block_template/)). Classic themes use their own templates.
-- **Image taxonomy pages** applies to the taxonomies PhotoPress registers. **Image Taxonomies** must be on in the Metadata tab.
+- **Image taxonomy pages** applies to the taxonomies PhotoPress registers. **Image taxonomies** must be on in the Metadata tab.
 
 ## Settings
 
@@ -73,7 +73,7 @@ To keep a single taxonomy off the site, turn off its **Public** switch in the Me
 
 ### Rewrite rules
 
-PhotoPress rebuilds the rewrite rules when the image taxonomies' addresses change: a taxonomy added, renamed or made private, **Image taxonomy pages** turned on or off, or **Image Taxonomies** turned off. The rebuild happens once, on the next request after the change, after every plugin has registered its post types and taxonomies. You do not need to resave **Settings › Permalinks**.
+PhotoPress rebuilds the rewrite rules when the image taxonomies' addresses change: a taxonomy added, renamed or made private, **Image taxonomy pages** turned on or off, or **Image taxonomies** turned off. The rebuild happens once, on the next request after the change, after every plugin has registered its post types and taxonomies. You do not need to resave **Settings › Permalinks**.
 
 ## WordPress integration
 

@@ -116,7 +116,7 @@ Set from the new file by WordPress's upload rules, with [`wp_read_image_metadata
 
 `photopress_attachment_file_replaced` fires. PhotoPress itself acts on it in three ways.
 
-- The metadata module reads the new file into the image's description and alt text, unless `reprocess_metadata` is `false`. It also sets the image taxonomy terms while **Image Taxonomies** is on in the Metadata tab.
+- The metadata module reads the new file into the image's description and alt text, unless `reprocess_metadata` is `false`. It also sets the image taxonomy terms while **Image taxonomies** is on in the Metadata tab.
 - While licensing is on, the metadata module records whether the license could be written into the new file.
 - The CDN invalidator queues the image's path. See [[Offload Media and CDN]].
 

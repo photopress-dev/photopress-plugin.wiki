@@ -1,6 +1,6 @@
 # Alt Text and Descriptions
 
-PhotoPress sets each image's alt text and description from the metadata embedded in its file, through templates of words and metadata fields. The settings are the Alt Text and Description cards of the Metadata tab under **PhotoPress › Settings**.
+PhotoPress sets each image's alt text and description from the metadata embedded in its file, through templates of words and metadata fields. The settings are the Alt text and Description cards of the Metadata tab under **PhotoPress › Settings**.
 
 ## Requirements
 
@@ -10,16 +10,16 @@ PhotoPress sets each image's alt text and description from the metadata embedded
 
 Open **PhotoPress › Settings** and select the **Metadata** tab.
 
-![The Alt Text card: the file's alt text checkbox, the template with Headline and Keywords pills, and the Save buttons](images/settings-metadata-alt-text.png)\
-*The Alt Text card with the default template.*
+![The Alt text card: the file's alt text checkbox, the template with Headline and Keywords pills, and the Save buttons](images/settings-metadata-alt-text.png)\
+*The Alt text card with the default template.*
 
-### Alt Text
+### Alt text
 
 | Control | What it does | Default |
 |---|---|---|
-| Alt Text switch ("Set each image's alt text from its metadata when it is uploaded.") | Turns metadata-driven alt text on or off. Saves at once. | On |
+| Alt text switch ("Set each image's alt text from its metadata when it is uploaded.") | Turns metadata-driven alt text on or off. Saves at once. | On |
 | **Use the alt text written in the file, when it has one** | Uses the file's Alt Text (Accessibility) field, as Lightroom Classic and Photoshop write it, in place of the template. | Checked |
-| **Alt Text Template** | Words and fields that make the alt text. | `[photoshop:Headline]. [photopress:stringOfKeywords].` (shown as Headline. Keywords.) |
+| **Alt text template** | Words and fields that make the alt text. | `[photoshop:Headline]. [photopress:stringOfKeywords].` (shown as Headline. Keywords.) |
 | **Save** | Saves the card. Applies to images uploaded from now on. | — |
 | **Save and reprocess all images** | Saves, then starts the **Reprocess alt text** job over every image, after a confirmation. Alt text written by hand is replaced. | — |
 | **Advanced options › Empty the alt text of images whose files have no metadata for the template** | With Save and reprocess, removes the alt text of an image whose file gives no alt text at all. Unchecked, it is kept. | Unchecked |
@@ -32,7 +32,7 @@ Open **PhotoPress › Settings** and select the **Metadata** tab.
 | Control | What it does | Default |
 |---|---|---|
 | Description switch ("Set each image's description from its metadata when it is uploaded or its file is replaced.") | Turns metadata-driven descriptions on or off. Saves at once. | Off |
-| **Description Template** | Words and fields that make the description. Empty: descriptions are left alone. | Empty |
+| **Description template** | Words and fields that make the description. Empty: descriptions are left alone. | Empty |
 | **Save** | Saves the card. | — |
 | **Save and reprocess all images** | Saves, then starts the **Reprocess descriptions** job over every image, after a confirmation. Descriptions written by hand are replaced. | — |
 | **Advanced options › Empty the description of images whose files have no metadata for the template** | With Save and reprocess, empties the description of an image whose file has none of the template's fields. Unchecked, it is kept. | Unchecked |
@@ -82,7 +82,7 @@ Each `[tag]` is replaced by the file's value as plain text: markup is removed an
 - Separators left by empty fields collapse to one: `.` `,` `;` `:` `|` `–` `—` `-`. `[photoshop:Headline]. [dc:title].` with only a title gives `Golden Hour.`, not `. Golden Hour.`.
 - Separators at the start are removed, and runs of spaces become one.
 
-**Keywords** (`photopress:stringOfKeywords`) is the file's `dc:subject` keywords, joined with commas, each once. A prefixed keyword gives the part after its first prefix separator: `person: Jane` gives `Jane`. The separators are the Prefix separators of Image Taxonomies, or `:` when that is empty ([XmpReader.php#L118](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/XmpReader.php#L118)).
+**Keywords** (`photopress:stringOfKeywords`) is the file's `dc:subject` keywords, joined with commas, each once. A prefixed keyword gives the part after its first prefix separator: `person: Jane` gives `Jane`. The separators are the Prefix separators of Image taxonomies, or `:` when that is empty ([XmpReader.php#L118](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/XmpReader.php#L118)).
 
 **Camera** (`photopress:camera`) is the cleaned camera name the Cameras taxonomy uses. See [[Image Taxonomies]].
 
@@ -91,7 +91,7 @@ Each `[tag]` is replaced by the file's value as plain text: markup is removed an
 PhotoPress takes the first of these that gives text ([metadata.php#L1534](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L1534)):
 
 1. The file's Alt Text (Accessibility), `Iptc4xmpCore:AltTextAccessibility`, when **Use the alt text written in the file** is checked.
-2. The Alt Text Template.
+2. The Alt text template.
 3. The file's description, `dc:description`.
 4. The file's title, `dc:title`.
 
@@ -99,7 +99,7 @@ When none gives text, the image's alt text is left as it is. The **Reprocess alt
 
 ### Description
 
-The description is the Description Template filled from the file. There is no fallback. When the switch is off or the template is empty, descriptions are not touched.
+The description is the Description template filled from the file. There is no fallback. When the switch is off or the template is empty, descriptions are not touched.
 
 ### When they are set
 
@@ -108,7 +108,7 @@ The description is the Description Template filled from the file. There is no fa
 | Upload ([`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/)) | Set. Kept as it is when the file gives none. | Set. Emptied when the file has none of the fields. |
 | File replaced through PhotoPress's replace route | Set as on upload when `reprocess_metadata` is true (the default) | Set from the new file whether or not `reprocess_metadata` is true |
 | File replaced with [Enable Media Replace](https://wordpress.org/plugins/enable-media-replace/) | Set as on upload | Set as on upload |
-| **Reprocess all images** (Image Taxonomies card, job `metadata.reprocess`) | Set as on upload | Set as on upload |
+| **Reprocess all images** (Image taxonomies card, job `metadata.reprocess`) | Set as on upload | Set as on upload |
 | A Save and reprocess on an image taxonomy (job `metadata.reprocess` with `taxonomies`) | Not touched | Not touched |
 | **Reprocess alt text** (job `metadata.alt_text`) | Set. Removed when the file gives none and `force` is true. | Not touched |
 | **Reprocess descriptions** (job `metadata.description`) | Not touched | Set. Emptied when the file has none of the fields and `force` is true. Otherwise kept. |
@@ -120,7 +120,7 @@ Alt text is written only when it differs from the stored value. A description is
 ### What is left alone
 
 - Images that are not images (PDFs, video, audio) and attachments without a file.
-- Alt text, when the Alt Text switch is off. The Reprocess alt text job then changes nothing.
+- Alt text, when the Alt text switch is off. The Reprocess alt text job then changes nothing.
 - Descriptions, when the Description switch is off or the template is empty.
 - Alt text and descriptions, on a reprocess limited to image taxonomies.
 - The title and caption. WordPress sets them on upload from the file's IPTC or EXIF. PhotoPress fills a missing title from `dc:title` and a missing caption from `dc:description`, on upload and on a replace ([metadata.php#L845](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L845)).
@@ -130,7 +130,7 @@ Alt text is written only when it differs from the stored value. A description is
 
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
-| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L62](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L62) | Reads a new image's file: terms (while Image Taxonomies is on), then description, then alt text. |
+| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L62](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L62) | Reads a new image's file: terms (while Image taxonomies is on), then description, then alt text. |
 | `photopress_attachment_file_replaced` | action (PhotoPress) | [metadata.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L63) | The same for a replaced file, unless `reprocess_metadata` is false. |
 | `photopress_attachment_description` | filter (PhotoPress) | [metadata.php#L54](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L54) | The description of a replaced file, from the template. When the description is off, the value given is kept. |
 | [`wp_read_image_metadata`](https://developer.wordpress.org/reference/hooks/wp_read_image_metadata/) | filter | [metadata.php#L46](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L46) | Reads the title and caption from XMP when IPTC and EXIF have none. Adds `camera` and `LightSource` to the image's metadata. |

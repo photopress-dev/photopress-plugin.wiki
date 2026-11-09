@@ -5,7 +5,7 @@ Taxonomy Gallery is a variation of the core Gallery block whose images are found
 ## Requirements
 
 - WordPress 6.6 or later, and the block editor.
-- Image taxonomies to choose a term from: the Metadata tab's **Image Taxonomies** switch, or any taxonomy registered for attachments alone and public. With none, the gallery shows the latest images.
+- Image taxonomies to choose a term from: the Metadata tab's **Image taxonomies** switch, or any taxonomy registered for attachments alone and public. With none, the gallery shows the latest images.
 - The archive form needs a block theme: it is used in templates (the Image Archives template, an image taxonomy's own archive template, or a search template).
 
 ## Using it

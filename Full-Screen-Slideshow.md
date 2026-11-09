@@ -12,7 +12,7 @@ A gallery with **Slideshow** on opens a full-screen slideshow when a visitor cli
 
 ## Settings
 
-Open **PhotoPress › Settings** and choose the **Slideshow** tab. Switches and sliders save when you change them. **Attachment Link Text** saves with its **Save** button.
+Open **PhotoPress › Settings** and choose the **Slideshow** tab. Switches and sliders save when you change them. **Attachment link text** saves with its **Save** button.
 
 ![The Slideshow settings tab](images/settings-slideshow-tab.png)\
 *The Slideshow tab.*
@@ -21,14 +21,14 @@ Open **PhotoPress › Settings** and choose the **Slideshow** tab. Switches and 
 |---|---|---|
 | **Slideshows** | Opens the full-screen slideshow when an image in a gallery with **Slideshow** on is clicked. Off, no gallery opens it. | On |
 | **Thumbnails** | A row of thumbnails along the bottom of the slideshow. | On |
-| **Thumbnail Height** | Height of the thumbnails, 75–200 px in steps of 10. Shown while **Thumbnails** is on. | 120 |
+| **Thumbnail height** | Height of the thumbnails, 75–200 px in steps of 10. Shown while **Thumbnails** is on. | 120 |
 | **Caption** | The image's caption, in the caption info box. | On |
 | **Title** | The image's title. | Off |
 | **Description** | The image's description. | Off |
 | **Link to the image's page** | A link to the image's attachment page. | Off |
-| **Attachment Link Text** | The text of that link. Cannot be empty. Shown while **Link to the image's page** is on. | Read More... |
-| **Caption Info Box Position** | **Bottom of image** or **Right of image**. Shown while any of the four switches above is on. | Bottom of image |
-| **Caption Padding (px)** | Space around the caption area, 0–100 px. Shown while any of the four switches above is on. | 0 |
+| **Attachment link text** | The text of that link. Cannot be empty. Shown while **Link to the image's page** is on. | Read More... |
+| **Caption info box position** | **Bottom of image** or **Right of image**. Shown while any of the four switches above is on. | Bottom of image |
+| **Caption padding (px)** | Space around the caption area, 0–100 px. Shown while any of the four switches above is on. | 0 |
 
 **Caption**, **Title**, **Description** and **Link to the image's page** are independent, under the **Caption info** heading. The box is shown when an image has at least one of the items turned on.
 
@@ -90,7 +90,7 @@ The box shows, in order: the title, the caption, the description and the link, e
 - **Right of image**: beside the image, level with its bottom edge. In a window 600 px wide or less, the box goes below the image.
 
 ![Caption info to the right of the image](images/lightbox-details-right.png)\
-*Caption Info Box Position set to Right of image.*
+*Caption info box position set to Right of image.*
 
 ![The slideshow on a phone](images/lightbox-phone.png)\
 *On a phone, the caption info is always below the image.*

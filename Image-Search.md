@@ -1,6 +1,6 @@
 # Image Search
 
-Adds images to the site's front-end search results. Images match on their title, caption, description, alt text and image taxonomy terms. Turn it on with **Images in search results** on **PhotoPress › Settings › Pages & Search**. Block themes show results with PhotoPress's **Image Search** template.
+Adds images to the site's front-end search results. Images match on their title, caption, description, alt text and image taxonomy terms. Turn it on with **Image search** on **PhotoPress › Settings › Pages & Search**. Block themes show results with PhotoPress's **Image Search** template.
 
 ## Requirements
 
@@ -10,15 +10,15 @@ Adds images to the site's front-end search results. Images match on their title,
 
 ## Settings
 
-![The Images in search results card](images/settings-pages-and-search-images-in-search-results.png)\
-*Images in search results, with Posts and pages too and Prevent empty search queries.*
+![The Image search card](images/settings-pages-and-search-image-search.png)\
+*Image search, with Include posts and pages and Prevent empty search queries.*
 
 | Control | What it does | Default |
 |---|---|---|
-| **Images in search results** | Includes images in front-end search results, matched by title, caption, description, alt text and the names of their image taxonomy terms. | Off |
-| **Posts and pages too** | With images in search results, searches also find posts, pages and other searchable post types. Off, a search finds images alone. | On |
-| **Prevent empty search queries** | With images in search results, a search with no words (`?s=`, or spaces only) finds nothing. Off, it lists every public image, as WordPress lists every post. | On |
-| **Re-index all images** (Page cache and search index card) | Starts a background job that adds every image to Relevanssi's index. Shown while Relevanssi is active. Can be started only while **Images in search results** is on. | — |
+| **Image search** | Allows visitors to find images by searching their titles, captions, descriptions, alt text and terms. In a block theme, search results show the images found in a gallery, with the Image Search template. In a classic theme, images appear in the theme's own search results. | Off |
+| **Include posts and pages** | Includes links to relevant posts and pages in search results, and other searchable post types. In a block theme, the Search Posts block lists them below the images. In a classic theme, they are mixed in with the images. Off, a search finds only images. | On |
+| **Prevent empty search queries** | With **Image search** on, a search with no words (`?s=`, or spaces only) finds nothing. Off, it lists every public image, as WordPress lists every post. | On |
+| **Re-index all images** (Page cache and search index card) | Starts a background job that adds every image to Relevanssi's index. Shown while Relevanssi is active. Can be started only while **Image search** is on. | — |
 
 ![The Page cache and search index card](images/settings-pages-and-search-page-cache-and-search-index.png)\
 *The Relevanssi status and Re-index all images.*
@@ -30,7 +30,7 @@ The Relevanssi row shows **Active**, **Disabled** or **Not installed**.
 ![Image Search results](images/wporg-screenshot-19.png)\
 *Search results with the Image Search template, with Image Filters.*
 
-The template is registered while **Images in search results** is on. It contains, in order:
+The template is registered while **Image search** is on. It contains, in order:
 
 1. The core **Search** block.
 2. **Search Summary**.
@@ -67,7 +67,7 @@ The search terms are shown as the page's `h1`.
 - When more posts and pages match than are shown, a link follows: "All N matching posts and pages". It opens the theme's own search results for those post types.
 - On a search with no words, while **Prevent empty search queries** is on, the block shows "Enter words to search for."
 - When neither images nor posts were found, the block shows "Nothing was found for "…"".
-- With **Posts and pages too** off, the block lists nothing. It still shows the "nothing found" note when no images matched.
+- With **Include posts and pages** off, the block lists nothing. It still shows the "nothing found" note when no images matched.
 
 **Image Filters** (`photopress/image-filters`). It renders only on an image search with words, and only when there is a filter to offer or one applied.
 
@@ -117,7 +117,7 @@ Search results are not page cached, so every filter link runs a search. To keep 
 
 - The links are `nofollow`.
 - Search results are `noindex` already, through WordPress's own [`wp_robots_noindex_search()`](https://developer.wordpress.org/reference/functions/wp_robots_noindex_search/).
-- On a site that allows search engines, robots.txt gets a `Disallow: /*?*<query var>=` line per public image taxonomy while **Images in search results** is on.
+- On a site that allows search engines, robots.txt gets a `Disallow: /*?*<query var>=` line per public image taxonomy while **Image search** is on.
 
 ## How it works
 
@@ -130,7 +130,7 @@ Search results are not page cached, so every filter link runs a search. To keep 
   - Search Posts runs its own query for posts and pages.
 - **Classic theme:**
   - The theme's search template lists images in its results.
-  - With **Posts and pages too** on, they are listed alongside posts, pages and the other searchable post types.
+  - With **Include posts and pages** on, they are listed alongside posts, pages and the other searchable post types.
 
 ### Without Relevanssi
 
@@ -153,19 +153,19 @@ PhotoPress adds no SQL. Relevanssi runs the search from its index.
 
 | What PhotoPress gives Relevanssi | When |
 |---|---|
-| Media (`attachment`) ticked among the post types it indexes | **Images in search results** on |
-| The public image taxonomies ticked among the taxonomies it indexes | **Images in search results** on |
-| **Index image files** on | **Images in search results** on |
+| Media (`attachment`) ticked among the post types it indexes | **Image search** on |
+| The public image taxonomies ticked among the taxonomies it indexes | **Image search** on |
+| **Index image files** on | **Image search** on |
 | Alt text (`_wp_attachment_image_alt`) among an image's custom fields | Always |
 | Results with non-image attachments removed | On an image search |
 | No search run | On an image search with no words, while **Prevent empty search queries** is on |
 
 **Relevanssi's settings.** PhotoPress saves the first three in Relevanssi's own settings, as ticking them on its **Indexing** tab would ([syncRelevanssi()](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L411)). They show there and can be changed there.
 
-- Turning **Images in search results** on ticks each one that is not already ticked. PhotoPress records which ones it ticked.
+- Turning **Image search** on ticks each one that is not already ticked. PhotoPress records which ones it ticked.
 - Turning it off unticks only those. Media, taxonomies and image files the site ticked itself stay.
 - A taxonomy PhotoPress ticked that is removed or made admin only is unticked.
-- PhotoPress checks again when the search settings are saved, and on admin pages when **Images in search results** or the public image taxonomies changed since the last check (Relevanssi activated later included). A change made on Relevanssi's settings page stands until one of those changes.
+- PhotoPress checks again when the search settings are saved, and on admin pages when **Image search** or the public image taxonomies changed since the last check (Relevanssi activated later included). A change made on Relevanssi's settings page stands until one of those changes.
 
 Keeping the index current:
 
@@ -175,7 +175,7 @@ Keeping the index current:
   - With 25 images or fewer, its images are indexed again at the end of the request.
   - With more than 25, the background job **Refresh the images of renamed and deleted terms** (`search.terms`) indexes them. A second job requested while one runs waits for it to finish.
 - A post whose stored content PhotoPress rewrote in place is indexed again, as when links to a replaced image's files change.
-- Turning **Images in search results** on starts the job **Add images to the search index** (`search.index`), unless one is queued or running. While images were off, Relevanssi indexed none.
+- Turning **Image search** on starts the job **Add images to the search index** (`search.index`), unless one is queued or running. While images were off, Relevanssi indexed none.
 - **Re-index all images** starts the same job.
 
 Both jobs are paced:
@@ -193,7 +193,7 @@ Both jobs are paced:
 | [`search_template_hierarchy`](https://developer.wordpress.org/reference/hooks/type_template_hierarchy/) | filter | [ImageSearch.php#L60](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L60) | Puts `search-images` before `search` in a block theme ([`addTemplate()`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L279)). |
 | [`wp_query_search_exclusion_prefix`](https://developer.wordpress.org/reference/hooks/wp_query_search_exclusion_prefix/) | filter (applied) | [ImageSearch.php#L222](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L222) | Reads the exclusion prefix as WordPress does. |
 | [`add_option_photopress_core_search`](https://developer.wordpress.org/reference/hooks/add_option_option/), [`update_option_photopress_core_search`](https://developer.wordpress.org/reference/hooks/update_option_option/) | action | [ImageSearch.php#L105](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L105) | With Relevanssi active, syncs Relevanssi's settings (priority 5), then starts `search.index` when images are turned on ([`maybeIndex()`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L120)). |
-| [`admin_init`](https://developer.wordpress.org/reference/hooks/admin_init/) | action | [ImageSearch.php#L109](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L109) | With Relevanssi active, syncs its settings when **Images in search results** or the public image taxonomies changed since the last sync. |
+| [`admin_init`](https://developer.wordpress.org/reference/hooks/admin_init/) | action | [ImageSearch.php#L109](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/ImageSearch.php#L109) | With Relevanssi active, syncs its settings when **Image search** or the public image taxonomies changed since the last sync. |
 | [`added_term_relationship`](https://developer.wordpress.org/reference/hooks/added_term_relationship/), [`deleted_term_relationships`](https://developer.wordpress.org/reference/hooks/deleted_term_relationships/) | action | [TermChanges.php#L55](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/TermChanges.php#L55) | An image joined or left a term ([`imageTermsChanged()`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/TermChanges.php#L80)). |
 | [`edit_terms`](https://developer.wordpress.org/reference/hooks/edit_terms/), [`edited_term`](https://developer.wordpress.org/reference/hooks/edited_term/) | action | [TermChanges.php#L57](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/TermChanges.php#L57) | A term renamed or given a new slug ([`termEdited()`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/TermChanges.php#L115)). |
 | [`pre_delete_term`](https://developer.wordpress.org/reference/hooks/pre_delete_term/), [`delete_term`](https://developer.wordpress.org/reference/hooks/delete_term/) | action | [TermChanges.php#L59](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/TermChanges.php#L59) | A term deleted, with its images ([`termDeleted()`](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/search/TermChanges.php#L145)). |
@@ -248,11 +248,11 @@ PhotoPress's term-change handling does nothing while neither action has a listen
 - The setting's description names titles, captions, alt text and terms. The search also matches an image's description.
 - Only terms of public image taxonomies are matched. Private taxonomies and WordPress's categories and tags are not.
 - The Image Search template is not registered on WordPress 6.6.
-- **Re-index all images** cannot be started while **Images in search results** is off.
-- **Prevent empty search queries** and the Image Filters block work only while **Images in search results** is on. Other searches are left as WordPress runs them.
+- **Re-index all images** cannot be started while **Image search** is off.
+- **Prevent empty search queries** and the Image Filters block work only while **Image search** is on. Other searches are left as WordPress runs them.
 - An Image Filters menu stays open until another menu is opened or it is clicked again. A click elsewhere on the page does not close it.
 - The Image Filters block has no preview of the terms in the editor, because they come from a search. It shows the menus closed.
-- PhotoPress changes Relevanssi's indexing settings only while Relevanssi is active. A change to **Images in search results** made while it is inactive is applied on the first admin page after it is activated.
+- PhotoPress changes Relevanssi's indexing settings only while Relevanssi is active. A change to **Image search** made while it is inactive is applied on the first admin page after it is activated.
 - A taxonomy PhotoPress ticks after images were turned on, such as a new one, reaches images already in the index only when they are indexed again (**Re-index all images**, or Relevanssi's **Build the index**).
 
 ## Related

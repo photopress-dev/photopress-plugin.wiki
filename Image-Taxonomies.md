@@ -1,6 +1,6 @@
 # Image Taxonomies
 
-PhotoPress files each uploaded image under taxonomy terms read from the metadata embedded in its file: camera, lens, location, keywords, and any other field you map. The settings are in the Image Taxonomies card of the Metadata tab under **PhotoPress › Settings**.
+PhotoPress files each uploaded image under taxonomy terms read from the metadata embedded in its file: camera, lens, location, keywords, and any other field you map. The settings are in the Image taxonomies card of the Metadata tab under **PhotoPress › Settings**.
 
 ## Requirements
 
@@ -13,21 +13,21 @@ PhotoPress files each uploaded image under taxonomy terms read from the metadata
 
 Open **PhotoPress › Settings** and select the **Metadata** tab.
 
-![The Image Taxonomies card: Standard Metadata, Hierarchical Keyword Metadata and Custom Metadata tables](images/settings-metadata-image-taxonomies.png)\
-*The Image Taxonomies card with its three tables and the list of parent keywords found in the photos.*
+![The Image taxonomies card: Standard metadata, Hierarchical keyword metadata and Custom metadata tables](images/settings-metadata-image-taxonomies.png)\
+*The Image taxonomies card with its three tables and the list of parent keywords found in the photos.*
 
 | Control | What it does | Default |
 |---|---|---|
-| Image Taxonomies switch ("Let visitors browse your photos by camera, place, person and more.") | Registers the image taxonomies and fills them on upload. Off, the taxonomies are not registered and uploads get no terms. Terms already set stay in the database. Saves at once. | On |
+| Image taxonomies switch ("Let visitors browse your photos by camera, place, person and more.") | Registers the image taxonomies and fills them on upload. Off, the taxonomies are not registered and uploads get no terms. Terms already set stay in the database. Saves at once. | On |
 | **Reprocess all images** | Starts the **Re-read image metadata** background job over every image: terms, alt text and description, as on upload. Asks for confirmation. | — |
 | **Advanced options › Empty the terms of images whose files have no metadata for a taxonomy** | With the box checked, Reprocess all images empties a taxonomy's terms on an image whose file has nothing for it. Unchecked, those terms are kept. | Unchecked |
-| Standard Metadata table, **On** switch | Turns one standard taxonomy on or off. Saves at once. | On |
-| Standard Metadata table, **Edit** | Opens the taxonomy's edit screen: names and Public switch. | — |
-| Hierarchical Keyword Metadata, **Add** | Opens **Add Hierarchical Keyword Taxonomy**. | — |
-| Hierarchical Keyword Metadata, **Edit** / **Remove** | Edits a parent keyword, or removes its taxonomy after a confirmation. | — |
+| Standard metadata table, **On** switch | Turns one standard taxonomy on or off. Saves at once. | On |
+| Standard metadata table, **Edit** | Opens the taxonomy's edit screen: names and Public switch. | — |
+| Hierarchical keyword metadata, **Add** | Opens **Add hierarchical keyword taxonomy**. | — |
+| Hierarchical keyword metadata, **Edit** / **Remove** | Edits a parent keyword, or removes its taxonomy after a confirmation. | — |
 | **Advanced options › Prefix separators** | The characters between a prefix and the rest of a keyword (`genre: Portraiture`). Separate several with spaces, such as `: >`. Empty: prefixes are not read. Hierarchies are read either way. | `:` |
-| Custom Metadata, **Add** | Opens **Add Custom Metadata Taxonomy**. | — |
-| Custom Metadata, **Edit** / **Delete** | Edits a custom taxonomy, or deletes it after a confirmation. | — |
+| Custom metadata, **Add** | Opens **Add custom metadata taxonomy**. | — |
+| Custom metadata, **Edit** / **Delete** | Edits a custom taxonomy, or deletes it after a confirmation. | — |
 
 Each table has these columns:
 
@@ -53,7 +53,7 @@ Each Edit or Add button opens a screen within the tab, with a **← Image taxono
 
 The line under the Public switch shows the archive URL. When a saved public taxonomy's URL would change, it adds that the old pages will stop working.
 
-**Add Hierarchical Keyword Taxonomy** (and **Parent keyword: <name>**) adds:
+**Add hierarchical keyword taxonomy** (and **Parent keyword: <name>**) adds:
 
 | Control | What it does |
 |---|---|
@@ -64,25 +64,25 @@ The line under the Public switch shows the archive URL. When a saved public taxo
 
 A name already used by another parent keyword is refused.
 
-**Add Custom Metadata Taxonomy** (and **Custom metadata: <name>**) adds:
+**Add custom metadata taxonomy** (and **Custom metadata: <name>**) adds:
 
 | Control | What it does |
 |---|---|
-| **Metadata field** | The field to read, chosen from a list grouped by where photo software sets it (IPTC Core, IPTC legacy, IPTC Extension groups, Getty Images, Rating and label, Camera and software, Other). The help under it says what the field holds and links to the IPTC Photo Metadata User Guide. Fields used by Standard Metadata or another custom taxonomy are not offered. |
+| **Metadata field** | The field to read, chosen from a list grouped by where photo software sets it (IPTC Core, IPTC legacy, IPTC Extension groups, Getty Images, Rating and label, Camera and software, Other). The help under it says what the field holds and links to the IPTC Photo Metadata User Guide. Fields used by Standard metadata or another custom taxonomy are not offered. |
 | **What a photo gets** | A preview row with the field's example value. |
 
-The Standard Metadata edit screen has no field picker. It lists **Fields read, in order** for the taxonomy.
+The Standard metadata edit screen has no field picker. It lists **Fields read, in order** for the taxonomy.
 
 ### Save and Save and reprocess
 
 | Screen | Buttons |
 |---|---|
-| Standard Metadata edit | **Save** |
+| Standard metadata edit | **Save** |
 | Hierarchical keyword add or edit | **Add** or **Save**, and **Save and reprocess N affected images** when the change affects images already uploaded |
 | Prefix separators | **Save**, and **Save and reprocess N affected images** when the change affects images |
-| Custom Metadata add or edit | **Save**, and **Save and reprocess all images** once a field is chosen |
+| Custom metadata add or edit | **Save**, and **Save and reprocess all images** once a field is chosen |
 
-A Save and reprocess button saves, returns to the tab, and starts a background job limited to the affected taxonomies. That job leaves alt text and descriptions alone. Its progress shows at the top of the Image Taxonomies card. Next to the button, **Advanced options** reveals **Empty the … of images whose files have no …**, which works as on Reprocess all images.
+A Save and reprocess button saves, returns to the tab, and starts a background job limited to the affected taxonomies. That job leaves alt text and descriptions alone. Its progress shows at the top of the Image taxonomies card. Next to the button, **Advanced options** reveals **Empty the … of images whose files have no …**, which works as on Reprocess all images.
 
 The affected images, for a parent keyword or separator change, are those with terms in a changed parent keyword's taxonomy, or with Keywords terms starting with one of its names, before or after the change ([metadata.php#L185](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L185)). A separator change counts every parent keyword as changed. The taxonomies reprocessed are the changed parent keywords' and Keywords.
 
@@ -93,7 +93,7 @@ While a re-read runs, a new Save and reprocess is queued and starts when the run
 
 ## How it works
 
-### Standard Metadata
+### Standard metadata
 
 Six built-in taxonomies. Each reads every place its information is stored, in order ([StandardMetadata.php](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/StandardMetadata.php), [TermRouter.php#L288](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/TermRouter.php#L288)).
 
@@ -125,7 +125,7 @@ PhotoPress reads keywords as paths ([TermRouter.php](https://github.com/photopre
 
 A path not under a parent keyword goes to Keywords with its levels nested: `Places|USA|California` gives California under USA under Places, at `/keyword/places/usa/california`. The image gets every level, so a search for any level finds it. A word used both as a plain keyword and inside a hierarchy becomes two terms.
 
-### Hierarchical Keyword Metadata
+### Hierarchical keyword metadata
 
 A parent keyword gives its sub-keywords a taxonomy of their own. A path whose first level is one of the parent keyword's names goes to that taxonomy, without the parent level, its remaining levels nested ([TermRouter.php#L270](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/TermRouter.php#L270)).
 
@@ -142,7 +142,7 @@ A parent keyword gives its sub-keywords a taxonomy of their own. A path whose fi
 
 **Parent keywords in your photos with no taxonomy** lists up to 20 prefixes found in Keywords terms (`prefix: value`) that no parent keyword takes, most photos first, with three example values ([metadata.php#L404](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L404)). Until a taxonomy takes them, these keywords stay in Keywords as written. Each has **Add taxonomy**, which opens the Add screen with the prefix filled in. A prefix of four or more letters that is one letter away from an existing parent keyword name (`penre` for `genre`) has **Add to <Taxonomy>** instead, which adds it to that parent keyword's names.
 
-### Custom Metadata
+### Custom metadata
 
 Every value of the chosen field becomes a term, as written. A field with several values gives the image a term for each. Custom taxonomies are flat.
 
@@ -190,7 +190,7 @@ With Public on and **Image taxonomy pages** off in the Pages & Search tab, the t
 | Hook | Type | Code | Purpose |
 |---|---|---|---|
 | [`init`](https://developer.wordpress.org/reference/hooks/init/) | action | [class-module.php#L50](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/framework/class-module.php#L50) | The module's hooks and taxonomies are set up at priority 0. |
-| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L62](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L62) | Reads a new image's file into its terms, description and alt text. The terms are set only while the Image Taxonomies switch is on, as the taxonomies are registered only then. |
+| [`add_attachment`](https://developer.wordpress.org/reference/hooks/add_attachment/) | action | [metadata.php#L62](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L62) | Reads a new image's file into its terms, description and alt text. The terms are set only while the Image taxonomies switch is on, as the taxonomies are registered only then. |
 | `photopress_attachment_file_replaced` | action (PhotoPress) | [metadata.php#L63](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L63) | Reads a replaced file, unless `reprocess_metadata` is false. |
 | [`pre_get_posts`](https://developer.wordpress.org/reference/hooks/pre_get_posts/) | action | [metadata.php#L166](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L166) | An image taxonomy archive's main query lists images (`post_status` inherit) and only public ones. |
 | [`posts_where`](https://developer.wordpress.org/reference/hooks/posts_where/) | filter | [metadata.php#L137](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L137) | Applies the public-images condition to queries with the `photopress_public_images` query var. |
@@ -233,7 +233,7 @@ On save, the server enforces these rules for any client ([class-settings.php#L24
 
 ### Rewrite rules
 
-PhotoPress keeps an MD5 of the `[ID, slug, hierarchical]` list of the taxonomies with archive pages in the `photopress_taxonomy_rewrites` option. When the list differs, it calls [`flush_rewrite_rules( false )`](https://developer.wordpress.org/reference/functions/flush_rewrite_rules/) on `wp_loaded`, after every plugin has registered its types ([metadata.php#L470](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L470)). That happens after a taxonomy is added, renamed, made admin only or turned off, after the Image Taxonomies switch is turned off, and after activation. Deactivation deletes the option and the `rewrite_rules` option.
+PhotoPress keeps an MD5 of the `[ID, slug, hierarchical]` list of the taxonomies with archive pages in the `photopress_taxonomy_rewrites` option. When the list differs, it calls [`flush_rewrite_rules( false )`](https://developer.wordpress.org/reference/functions/flush_rewrite_rules/) on `wp_loaded`, after every plugin has registered its types ([metadata.php#L470](https://github.com/photopress-dev/photopress-plugin/blob/b6499f6/modules/metadata/metadata.php#L470)). That happens after a taxonomy is added, renamed, made admin only or turned off, after the Image taxonomies switch is turned off, and after activation. Deactivation deletes the option and the `rewrite_rules` option.
 
 ### REST gate
 
@@ -277,7 +277,7 @@ The Reprocess all images button starts the `metadata.reprocess` job through `POS
 | `photopress_reprocess_queue` | option | Re-reads waiting for the running one |
 | `photopress_old_people` | option | Whether the site has `photos_people` terms (`yes`/`no`) |
 
-Each `custom_taxonomies` entry has `id`, `pluralLabel`, `singularLabel`, `tag` (the field), `parseTagValue` (true for a parent keyword), and optionally `names` (a parent keyword's names), `disabled` (turned off) and `private` (Public off). A Standard Metadata entry is the first one whose `tag` is that taxonomy's field.
+Each `custom_taxonomies` entry has `id`, `pluralLabel`, `singularLabel`, `tag` (the field), `parseTagValue` (true for a parent keyword), and optionally `names` (a parent keyword's names), `disabled` (turned off) and `private` (Public off). A Standard metadata entry is the first one whose `tag` is that taxonomy's field.
 
 ## Hooks PhotoPress provides
 

@@ -16,9 +16,9 @@ Jobs start from these places:
 | Tab | Control | Job |
 | --- | --- | --- |
 | Image Sizes | **Save and regenerate N affected images** | `images.regenerate` |
-| Metadata, Image Taxonomies | **Reprocess all images**, or **Save and reprocess** on a taxonomy or parent keyword | `metadata.reprocess` |
+| Metadata, Image taxonomies | **Reprocess all images**, or **Save and reprocess** on a taxonomy or parent keyword | `metadata.reprocess` |
 | Metadata, alt text, description, licensing | **Save and reprocess all images** | `metadata.alt_text`, `metadata.description`, `metadata.license` |
-| Pages & Search | **Re-index all images**, or turning on **Images in search results** | `search.index` |
+| Pages & Search | **Re-index all images**, or turning on **Image search** | `search.index` |
 | none | Renaming or deleting an image taxonomy term with more than 25 images, while Relevanssi indexes images | `search.terms` |
 
 One job of each type runs at a time.

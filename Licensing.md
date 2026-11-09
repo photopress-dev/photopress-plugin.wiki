@@ -12,14 +12,14 @@ PhotoPress writes your licensing information into each image file's XMP metadata
 
 Open **PhotoPress › Settings** and select the **Metadata** tab.
 
-![The Licensing card with Licensor Name, Web Statement of Rights URL and Licensing URL filled in](images/settings-metadata-licensing.png)\
+![The Licensing card with Licensor name, Web statement of rights URL and Licensing URL filled in](images/settings-metadata-licensing.png)\
 *The Licensing card.*
 
 | Control | What it does | Default |
 |---|---|---|
 | Licensing switch ("Add your licensing information to your images and the pages that show them.") | Turns licensing on or off. Saves at once. | Off |
-| **Licensor Name** | The name of the person or organization that licenses your images. Written into files as `plus:LicensorName`. | Empty |
-| **Web Statement of Rights URL** | The URL of your license statement. Written into files as `xmpRights:WebStatement`, and given as `license` in the structured data. | Empty |
+| **Licensor name** | The name of the person or organization that licenses your images. Written into files as `plus:LicensorName`. | Empty |
+| **Web statement of rights URL** | The URL of your license statement. Written into files as `xmpRights:WebStatement`, and given as `license` in the structured data. | Empty |
 | **Licensing URL** | The URL where people can obtain a license. Written into files as `plus:LicensorURL`, and given as `acquireLicensePage` in the structured data. | Empty |
 | **Save** | Saves the three fields. Refuses to save unless all three are filled in and both URLs are valid. | — |
 | **Save and reprocess all images** | Saves, then starts the **Reprocess licensing metadata** job over every image, after a confirmation. | — |
@@ -126,7 +126,7 @@ PhotoPress prints one `<script type="application/ld+json">` element holding a li
 | After each Image block (`core/image`), including those inside a Gallery block, and each legacy PhotoPress Gallery (`photopress/gallery`) | The images in its HTML, found by their `wp-image-<ID>` class or `data-id` attribute |
 | In the footer of an attachment page, a search results page or an archive | The images in the main query |
 
-Each image is given once per page. The footer adds only images no block gave. The JSON is encoded with `JSON_HEX_TAG`, so `<` and `>` in a value cannot close the script element. The Licensor Name is not in the structured data.
+Each image is given once per page. The footer adds only images no block gave. The JSON is encoded with `JSON_HEX_TAG`, so `<` and `>` in a value cannot close the script element. The Licensor name is not in the structured data.
 
 ## WordPress integration
 

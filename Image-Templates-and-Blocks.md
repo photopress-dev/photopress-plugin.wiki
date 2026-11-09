@@ -6,7 +6,7 @@ PhotoPress gives block themes two templates: **Image Archives**, for the archive
 
 - Templates: WordPress 6.7 or later ([`register_block_template()`](https://developer.wordpress.org/reference/functions/register_block_template/)) and a block theme. On WordPress 6.6 the blocks work and the templates are not registered.
 - The templates use the theme's `header` and `footer` template parts.
-- Image Archives: image taxonomies, from the Metadata tab's **Image Taxonomies** switch or any taxonomy registered for attachments alone.
+- Image Archives: image taxonomies, from the Metadata tab's **Image taxonomies** switch or any taxonomy registered for attachments alone.
 
 ## Settings
 
@@ -146,7 +146,7 @@ The **Display Taxonomies** and **Display Image Exif** widgets are kept so that s
 
 | Widget | Setting | Shows |
 |---|---|---|
-| **Display Taxonomies (PhotoPress)** | **Image Taxonomies:** taxonomy names, separated by commas. Default `photos_keywords, photos_camera, photos_lens, photos_city, photos_state, photos_country, photos_people` | The image's terms, linked, with labels |
+| **Display Taxonomies (PhotoPress)** | **Image taxonomies:** taxonomy names, separated by commas. Default `photos_keywords, photos_camera, photos_lens, photos_city, photos_state, photos_country, photos_people` | The image's terms, linked, with labels |
 | **Display Image Exif (PhotoPress)** | **Details, separated by commas:** `camera`, `aperture`, `shutter_speed`, `iso`, `focal_length`, `created_timestamp`. Default `iso,aperture,camera` | The image's exposure details, unlinked, with labels |
 
 Both have a **Title:** setting and render the same markup as the Image Metadata block. Both work on image (attachment) pages.
@@ -157,7 +157,7 @@ Both have a **Title:** setting and render the same markup as the Image Metadata 
 - Display Taxonomies becomes a block with **Link terms** and **Show labels** on. Display Image Exif becomes a block with **Link terms** off and **Show labels** on.
 - The widget's title becomes a **Heading** block, level 2, above it.
 
-With the Metadata tab's **Image Taxonomies** switch on, PhotoPress also registers a widget area named **Image Page**. PhotoPress does not display it. A classic theme shows it only where the theme calls it.
+With the Metadata tab's **Image taxonomies** switch on, PhotoPress also registers a widget area named **Image Page**. PhotoPress does not display it. A classic theme shows it only where the theme calls it.
 
 ## WordPress integration
 
